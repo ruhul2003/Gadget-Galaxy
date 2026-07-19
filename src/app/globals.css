@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --primary: #1e3a8a;
+  --primary-hover: #172554;
+  --primary-light: #eff6ff;
+  
+  --secondary: #3b82f6;
+  --secondary-hover: #2563eb;
+  --secondary-light: #eff6ff;
+  
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-light: #eff6ff;
+  
+  --bg-sand: #f8fafc;
+  --card-white: #ffffff;
+  --text-earth: #0f172a;
+  --text-muted: #475569;
+  --border-light: #e2e8f0;
+  
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-light: #fee2e2;
+  
+  --success: #22c55e;
+  --success-hover: #16a34a;
+  --success-light: #f0fdf4;
+  
+  --warning: #f59e0b;
+  --warning-hover: #d97706;
+  --warning-light: #fef3c7;
+
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(226, 232, 240, 0.8);
+}
+
+.dark {
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-light: #0d1527;
+  
+  --secondary: #60a5fa;
+  --secondary-hover: #93c5fd;
+  --secondary-light: #0d1527;
+  
+  --accent: #93c5fd;
+  --accent-hover: #38bdf8;
+  --accent-light: #172554;
+  
+  --bg-sand: #070913;
+  --card-white: #0e1222;
+  --text-earth: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-light: #161e2e;
+  
+  --danger: #f87171;
+  --danger-hover: #ef4444;
+  --danger-light: #2d1616;
+  
+  --success: #4ade80;
+  --success-hover: #22c55e;
+  --success-light: #14291c;
+  
+  --warning: #fbbf24;
+  --warning-hover: #f59e0b;
+  --warning-light: #2d2315;
+
+  --glass-bg: rgba(14, 18, 34, 0.75);
+  --glass-border: rgba(22, 30, 46, 0.8);
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-light: var(--secondary-light);
+  
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  
+  --color-bg-sand: var(--bg-sand);
+  --color-card-white: var(--card-white);
+  --color-text-earth: var(--text-earth);
+  --color-text-muted: var(--text-muted);
+  --color-border-light: var(--border-light);
+  
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-light: var(--danger-light);
+  
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-light: var(--success-light);
+  
+  --color-warning: var(--warning);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-light: var(--warning-light);
+  
+  /* Font Families */
+  --font-serif: "Space Grotesk", sans-serif;
+  --font-sans: "Outfit", sans-serif;
+  
+  /* Layout Constants */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* Custom Base Layer Adjustments */
+@utility container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+body {
+  background-color: var(--color-bg-sand);
+  color: var(--color-text-earth);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Brand Gradients from the Blue Color Palette */
+@utility bg-gradient-primary {
+  background-image: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+@utility bg-gradient-soft {
+  background-image: linear-gradient(135deg, var(--card-white) 0%, var(--bg-sand) 100%);
+}
+
+@utility bg-gradient-cream {
+  background-image: linear-gradient(135deg, var(--bg-sand) 0%, var(--card-white) 100%);
+}
+
+@utility bg-gradient-mint {
+  background-image: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+}
+
+@utility text-gradient-primary {
+  background-image: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium Animations & Interactions */
+@utility hover-card-premium {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  &:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 12px 28px -10px rgba(39, 82, 57, 0.18);
+    border-color: var(--color-secondary);
+  }
+}
+
+@utility hover-lift {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@utility transition-premium {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(0.98); }
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbar for matching the brand theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+@utility glass-premium {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+html.dark .bg-white {
+  background-color: var(--card-white) !important;
+}
+
+html.dark .border-white {
+  border-color: var(--border-light) !important;
+}
+
+html.dark .text-white {
+  color: #ffffff !important;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}

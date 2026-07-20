@@ -129,7 +129,7 @@ export default function AIChatAssistant() {
             id="open-ai-chat-btn"
           >
             <Sparkles className="w-5 h-5 animate-pulse text-accent" />
-            <span className="font-semibold text-sm">Bazaar Assistant</span>
+            <span className="font-semibold text-sm">Galaxy AI Assistant</span>
             <MessageSquare className="w-5 h-5" />
           </motion.button>
         )}
@@ -142,7 +142,7 @@ export default function AIChatAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="w-[90vw] sm:w-[400px] h-[550px] bg-white border border-border-light rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="w-[90vw] sm:w-[400px] h-[550px] bg-card-white border border-border-light rounded-2xl shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="bg-primary text-white px-4 py-4 flex items-center justify-between shadow-md">
@@ -165,7 +165,7 @@ export default function AIChatAssistant() {
             </div>
 
             {/* Message Area */}
-            <div className="flex-grow p-4 overflow-y-auto bg-slate-50 space-y-4">
+            <div className="flex-grow p-4 overflow-y-auto bg-bg-sand space-y-4">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -175,20 +175,20 @@ export default function AIChatAssistant() {
                     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm ${
                       msg.role === "user"
                         ? "bg-primary text-white rounded-br-none"
-                        : "bg-white text-slate-800 border border-slate-100 rounded-bl-none"
+                        : "bg-card-white text-text-earth border border-border-light rounded-bl-none"
                     }`}
                   >
                     <p className="whitespace-pre-line leading-relaxed">{msg.content}</p>
                     
                     {/* Inline Products display */}
                     {msg.products && msg.products.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-slate-100 space-y-2">
+                      <div className="mt-3 pt-3 border-t border-border-light space-y-2">
                         <span className="text-xs font-bold text-primary block mb-1">Found Products:</span>
                         {msg.products.map((prod) => (
                           <Link
                             key={prod.id}
                             href={`/products/${prod.id}`}
-                            className="flex items-center gap-2.5 p-2 rounded-lg border border-slate-100 hover:border-accent hover:bg-accent-light transition-colors block text-left bg-white"
+                            className="flex items-center gap-2.5 p-2 rounded-lg border border-border-light hover:border-accent hover:bg-accent-light transition-colors block text-left bg-card-white"
                             onClick={() => setIsOpen(false)}
                           >
                             {prod.image ? (
@@ -203,8 +203,8 @@ export default function AIChatAssistant() {
                               </div>
                             )}
                             <div className="flex-grow min-w-0">
-                              <h4 className="font-semibold text-xs text-slate-900 truncate leading-tight">{prod.name}</h4>
-                              <div className="flex items-center gap-2 text-[10px] text-slate-550 mt-0.5">
+                              <h4 className="font-semibold text-xs text-text-earth truncate leading-tight">{prod.name}</h4>
+                              <div className="flex items-center gap-2 text-[10px] text-text-muted mt-0.5">
                                 <span className="font-bold text-primary">{prod.price} BDT</span>
                                 <span className="flex items-center gap-0.5">
                                   <MapPin className="w-2.5 h-2.5" />
@@ -222,7 +222,7 @@ export default function AIChatAssistant() {
 
               {loading && (
                 <div className="flex justify-start">
-                  <div className="bg-white text-slate-500 border border-slate-100 rounded-2xl rounded-bl-none px-4 py-3 text-sm flex items-center gap-2 shadow-sm">
+                  <div className="bg-card-white text-text-muted border border-border-light rounded-2xl rounded-bl-none px-4 py-3 text-sm flex items-center gap-2 shadow-sm">
                     <Loader2 className="w-4 h-4 animate-spin text-primary" />
                     <span>AI is finding products...</span>
                   </div>
@@ -233,12 +233,12 @@ export default function AIChatAssistant() {
 
             {/* Suggested Prompts */}
             {suggestedPrompts.length > 0 && (
-              <div className="px-4 py-2 bg-slate-50 border-t border-slate-100 flex flex-wrap gap-1.5 shrink-0">
+              <div className="px-4 py-2 bg-bg-sand border-t border-border-light flex flex-wrap gap-1.5 shrink-0">
                 {suggestedPrompts.map((prompt, index) => (
                   <button
                     key={index}
                     onClick={() => handleSendMessage(prompt)}
-                    className="text-xs bg-white text-primary border border-border-light px-2.5 py-1 rounded-full hover:bg-primary-light hover:text-primary transition-colors cursor-pointer font-medium focus:outline-none"
+                    className="text-xs bg-card-white text-text-earth border border-border-light px-2.5 py-1 rounded-full hover:bg-primary-light hover:text-primary transition-colors cursor-pointer font-medium focus:outline-none"
                   >
                     {prompt}
                   </button>
@@ -252,14 +252,14 @@ export default function AIChatAssistant() {
                 e.preventDefault();
                 handleSendMessage(input);
               }}
-              className="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0"
+              className="p-3 bg-card-white border-t border-border-light flex items-center gap-2 shrink-0"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about crops, district origin, orders..."
-                className="flex-grow text-sm border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary bg-slate-50"
+                placeholder="Ask about gadgets, specs, ordering..."
+                className="flex-grow text-sm border border-border-light text-text-earth rounded-xl px-3 py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary bg-bg-sand"
               />
               <button
                 type="submit"

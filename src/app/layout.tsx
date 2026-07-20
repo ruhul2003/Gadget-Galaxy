@@ -6,6 +6,7 @@ import Navbar from "@/app/Components/Navbar";
 import Footer from "@/app/Components/Footer";
 import { Toaster } from "react-hot-toast";
 import PageAnimatePresence from "@/app/Components/PageAnimatePresence";
+import AIChatAssistant from "@/app/Components/AIChatAssistant";
 
 export const metadata: Metadata = {
   title: "Gadget-Galaxy - Ultimate Gadget & Tech Store",
@@ -30,6 +31,7 @@ export default function RootLayout({
               </PageAnimatePresence>
             </div>
             <Footer />
+            <AIChatAssistant />
           </div>
           <Toaster 
             position="top-center" 

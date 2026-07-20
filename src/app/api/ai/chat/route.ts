@@ -62,18 +62,206 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid request payload. 'messages' array is required." }, { status: 400 });
     }
 
+    const currentUser = await getCurrentUser();
+
     if (!GEMINI_API_KEY) {
+      const userMessage = messages[messages.length - 1]?.content || "";
+      const lowerMessage = userMessage.toLowerCase().trim();
+
+      // Heuristic matching
+      if (
+        lowerMessage.includes("order") ||
+        lowerMessage.includes("buy") ||
+        lowerMessage.includes("purchase") ||
+        lowerMessage.includes("checkout") ||
+        lowerMessage.includes("payment") ||
+        lowerMessage.includes("how to")
+      ) {
+        return NextResponse.json({
+          response: `To order gadgets on **Gadget Galaxy**, follow this quick guide:\n\n` +
+            `1. **Browse Listings**: Head over to the [/shop](file:///shop) page to browse our high-quality inventory.\n` +
+            `2. **Add to Cart**: Click on a product to view specifications, then click the **Add to Cart** button.\n` +
+            `3. **Review Cart**: Go to your [/cart](file:///cart) to review selected tech items and adjust quantities.\n` +
+            `4. **Checkout**: Click **Proceed to Checkout** to provide your shipping address.\n` +
+            `5. **Payment Method**: Select **Cash on Delivery (COD)** or pay securely using **Stripe Credit Card**.\n` +
+            `6. **Place Order**: Confirm to place your order. You can track its status in your dashboard!\n\n` +
+            `Would you like to search for any tech accessories or laptops now?`,
+          suggestedPrompts: [
+            "Show available laptops",
+            "Browse tech accessories",
+            "Check my cart"
+          ]
+        });
+      }
+
+      if (
+        lowerMessage.includes("cart") ||
+        lowerMessage.includes("track") ||
+        lowerMessage.includes("my order") ||
+        lowerMessage.includes("recent order") ||
+        lowerMessage.includes("orders")
+      ) {
+        if (!currentUser) {
+          return NextResponse.json({
+            response: "🔒 Please sign in to view your shopping cart, check checkout status, or view recent order history. You can sign up at [/signup](file:///signup) or log in at [/login](file:///login).",
+            suggestedPrompts: [
+              "What is Gadget Galaxy?",
+              "Browse shop"
+            ]
+          });
+        }
+
+        const cart = await Cart.findOne({ user: currentUser._id }).populate("items.product");
+        const orders = await Order.find({ customer: currentUser._id })
+          .populate("items.product")
+          .sort({ createdAt: -1 })
+          .limit(3);
+
+        let cartText = "";
+        let ordersText = "";
+
+        if (cart && cart.items.length > 0) {
+          cartText = `🛒 **Your Current Cart:**\n` + cart.items.map((i: any) => `• ${i.product?.name || "Unknown Product"} (x${i.quantity}) - ${i.product?.price || 0} BDT`).join("\n");
+        } else {
+          cartText = "🛒 Your cart is currently empty.";
+        }
+
+        if (orders && orders.length > 0) {
+          ordersText = `\n\n📦 **Your Recent Orders:**\n` + orders.map((o: any, idx: number) => {
+            const itemsStr = o.items.map((i: any) => `${i.product?.name || "Unknown Product"} (x${i.quantity})`).join(", ");
+            return `${idx + 1}. Order ID: ...${o._id.toString().slice(-6)} | Total: ${o.totalAmount} BDT | Status: **${o.orderStatus.toUpperCase()}** (${itemsStr})`;
+          }).join("\n");
+        } else {
+          ordersText = "\n\n📦 You have no recent orders.";
+        }
+
+        return NextResponse.json({
+          response: `Hi **${currentUser.name}**! Here is your account status:\n\n${cartText}${ordersText}`,
+          suggestedPrompts: [
+            "Browse categories",
+            "How to order?"
+          ]
+        });
+      }
+
+      if (
+        lowerMessage.includes("product") ||
+        lowerMessage.includes("search") ||
+        lowerMessage.includes("show") ||
+        lowerMessage.includes("find") ||
+        lowerMessage.includes("laptop") ||
+        lowerMessage.includes("phone") ||
+        lowerMessage.includes("watch") ||
+        lowerMessage.includes("charger") ||
+        lowerMessage.includes("device") ||
+        lowerMessage.includes("category") ||
+        lowerMessage.includes("wearables") ||
+        lowerMessage.includes("accessories")
+      ) {
+        // Extract a clean query token
+        const cleanQuery = userMessage
+          .replace(/(search|show|find|products|gadgets|for|about|me|any|some|laptops|smartphones|wearables|accessories)/gi, "")
+          .trim();
+
+        const queryFilter: any = { isApproved: true };
+
+        // Search category if applicable
+        let categoryQuery = cleanQuery;
+        if (!cleanQuery) {
+          if (lowerMessage.includes("laptop")) categoryQuery = "laptop";
+          else if (lowerMessage.includes("phone")) categoryQuery = "phone";
+          else if (lowerMessage.includes("watch")) categoryQuery = "wearables";
+          else if (lowerMessage.includes("accessories")) categoryQuery = "accessories";
+        }
+
+        if (categoryQuery) {
+          const categoryObj = await Category.findOne({
+            $or: [
+              { name: { $regex: categoryQuery, $options: "i" } },
+              { slug: { $regex: categoryQuery, $options: "i" } }
+            ]
+          });
+          if (categoryObj) {
+            queryFilter.category = categoryObj._id;
+          } else if (cleanQuery) {
+            queryFilter.$or = [
+              { name: { $regex: cleanQuery, $options: "i" } },
+              { description: { $regex: cleanQuery, $options: "i" } },
+              { district: { $regex: cleanQuery, $options: "i" } }
+            ];
+          }
+        }
+
+        const products = await Product.find(queryFilter)
+          .populate("category", "name slug")
+          .limit(5);
+
+        if (products.length > 0) {
+          const responseText = `I found **${products.length}** premium gadget(s) matching your request. Click on a product to learn more or add it to your cart.`;
+          return NextResponse.json({
+            response: responseText,
+            products: products.map(p => ({
+              id: p._id,
+              name: p.name,
+              price: p.price,
+              district: p.district,
+              shortDescription: p.shortDescription || p.description.substring(0, 80),
+              category: (p.category as any)?.name || "General",
+              image: p.images?.[0] || ""
+            })),
+            suggestedPrompts: [
+              "How to order?",
+              "Check my cart",
+              "What is Gadget Galaxy?"
+            ]
+          });
+        } else {
+          return NextResponse.json({
+            response: `I couldn't find any specific items matching "${cleanQuery || "your query"}". Try searching for general terms like "laptop", "smartphones", "wearables", or "accessories", or view our full inventory in the Shop.`,
+            suggestedPrompts: [
+              "Show laptops",
+              "Browse shop",
+              "What is Gadget Galaxy?"
+            ]
+          });
+        }
+      }
+
+      if (
+        lowerMessage.includes("about") ||
+        lowerMessage.includes("details") ||
+        lowerMessage.includes("what is") ||
+        lowerMessage.includes("who are") ||
+        lowerMessage.includes("gadget galaxy")
+      ) {
+        return NextResponse.json({
+          response: `🌌 **Welcome to Gadget Galaxy!**\n\n` +
+            `We are a premium platform offering a curated marketplace for laptops, smartphones, smartwatches, tech accessories, and smart home appliances.\n\n` +
+            `**Key Features:**\n` +
+            `• **Verified Sellers**: Browse high-quality listings from trusted local vendors.\n` +
+            `• **Secure Checkout**: Buy with peace of mind using our integrated Stripe Credit Card payment or Cash on Delivery.\n` +
+            `• **AI Assistant**: Get smart recommendations and technical specs instantly!\n\n` +
+            `How can I assist you with your tech shopping today?`,
+          suggestedPrompts: [
+            "Show available laptops",
+            "How to order?",
+            "Browse categories"
+          ]
+        });
+      }
+
+      // Default fallback
       return NextResponse.json({
-        response: "Hello! I am the Gadget Galaxy AI Assistant. (Note: GEMINI_API_KEY is not configured in .env.local, running in demo mode). How can I help you find premium tech products today?",
+        response: `Hello! I am your **Gadget Galaxy AI Assistant** 🌌\n\n` +
+          `I can help you look up premium electronics, find tech specs, check your cart, or guide you through placing an order. How can I help you today?`,
         suggestedPrompts: [
           "Browse categories",
           "What is Gadget Galaxy?",
-          "How do I buy a laptop?"
+          "How to order?"
         ]
       });
     }
 
-    const currentUser = await getCurrentUser();
 
     // Map conversation history to Gemini format
     const contents: any[] = messages.map((m: any) => ({

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { Smartphone, Laptop, Watch, Headphones, Plug, Home, Cpu, MapPin, Star, Sparkles, Droplets, Users, ShieldCheck, Mail, ArrowRight, ShoppingCart } from "lucide-react";
+import { Smartphone, Laptop, Watch, Headphones, Plug, Home, Cpu, MapPin, Star, Sparkles, Droplets, Users, ShieldCheck, Mail, ArrowRight, ShoppingCart, Zap, Bot, Lock, CreditCard, RefreshCw, Gift } from "lucide-react";
 
                                    
 const heroContainerVariants = {
@@ -438,23 +438,140 @@ export default function HomePage() {
         </div>
 
         {/* Sliding Marquee Bar */}
-        <div className="w-full bg-black/25 border-t border-white/10 py-4 overflow-hidden mt-16 relative">
-          <div className="flex animate-marquee whitespace-nowrap gap-16 text-xs font-semibold text-white/70 tracking-widest uppercase">
-            <span>⚡ FREE SHIPPING NATIONWIDE</span>
-            <span>🛡️ 1 YEAR WARRANTY ON ALL DEVICES</span>
-            <span>🤖 AI-POWERED SHOPPING COPILOT</span>
-            <span>🔥 100% SECURE CHECKOUT</span>
-            <span>💻 NEXT-GEN CHIPSETS & SPECS</span>
-            <span>🌟 5-STAR VERIFIED DEALS</span>
-            
-            {/* Duplicate for seamless infinite loop */}
-            <span>⚡ FREE SHIPPING NATIONWIDE</span>
-            <span>🛡️ 1 YEAR WARRANTY ON ALL DEVICES</span>
-            <span>🤖 AI-POWERED SHOPPING COPILOT</span>
-            <span>🔥 100% SECURE CHECKOUT</span>
-            <span>💻 NEXT-GEN CHIPSETS & SPECS</span>
-            <span>🌟 5-STAR VERIFIED DEALS</span>
+        <div className="w-full bg-black/25 border-t border-b border-white/10 py-12 overflow-hidden mt-16 relative flex flex-col gap-10">
+          
+          {/* Row 1: Left Direction */}
+          <div className="w-full overflow-hidden">
+            <div className="flex animate-marquee whitespace-nowrap gap-16 text-xs font-semibold text-white/70 tracking-widest uppercase items-center">
+              <span className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-accent shrink-0" /> FREE SHIPPING NATIONWIDE
+              </span>
+              <span className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-accent shrink-0" /> 1 YEAR WARRANTY ON ALL DEVICES
+              </span>
+              <span className="flex items-center gap-2">
+                <Bot className="w-4 h-4 text-accent shrink-0" /> AI-POWERED SHOPPING COPILOT
+              </span>
+              <span className="flex items-center gap-2">
+                <Lock className="w-4 h-4 text-accent shrink-0" /> 100% SECURE CHECKOUT
+              </span>
+              <span className="flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-accent shrink-0" /> NEXT-GEN CHIPSETS & SPECS
+              </span>
+              <span className="flex items-center gap-2">
+                <Star className="w-4 h-4 text-accent shrink-0" /> 5-STAR VERIFIED DEALS
+              </span>
+              
+              {/* Duplicate for seamless infinite loop */}
+              <span className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-accent shrink-0" /> FREE SHIPPING NATIONWIDE
+              </span>
+              <span className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-accent shrink-0" /> 1 YEAR WARRANTY ON ALL DEVICES
+              </span>
+              <span className="flex items-center gap-2">
+                <Bot className="w-4 h-4 text-accent shrink-0" /> AI-POWERED SHOPPING COPILOT
+              </span>
+              <span className="flex items-center gap-2">
+                <Lock className="w-4 h-4 text-accent shrink-0" /> 100% SECURE CHECKOUT
+              </span>
+              <span className="flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-accent shrink-0" /> NEXT-GEN CHIPSETS & SPECS
+              </span>
+              <span className="flex items-center gap-2">
+                <Star className="w-4 h-4 text-accent shrink-0" /> 5-STAR VERIFIED DEALS
+              </span>
+            </div>
           </div>
+
+          {/* Row 2: Right Direction (Opposite) */}
+          <div className="w-full overflow-hidden">
+            <div className="flex animate-marquee-reverse whitespace-nowrap gap-16 text-xs font-semibold text-white/70 tracking-widest uppercase items-center">
+              <span className="flex items-center gap-2">
+                <Smartphone className="w-4 h-4 text-accent shrink-0" /> PREMIUM FLAGSHIP SMARTPHONES
+              </span>
+              <span className="flex items-center gap-2">
+                <Laptop className="w-4 h-4 text-accent shrink-0" /> HIGH-PERFORMANCE GAMING LAPTOPS
+              </span>
+              <span className="flex items-center gap-2">
+                <Watch className="w-4 h-4 text-accent shrink-0" /> ADVANCED SMART WEARABLES
+              </span>
+              <span className="flex items-center gap-2">
+                <Headphones className="w-4 h-4 text-accent shrink-0" /> NOISE-CANCELLING AUDIO
+              </span>
+              <span className="flex items-center gap-2">
+                <Plug className="w-4 h-4 text-accent shrink-0" /> ULTRA-FAST SMART CHARGERS
+              </span>
+              <span className="flex items-center gap-2">
+                <Home className="w-4 h-4 text-accent shrink-0" /> SMART HOME APPLIANCES
+              </span>
+              
+              {/* Duplicate for seamless infinite loop */}
+              <span className="flex items-center gap-2">
+                <Smartphone className="w-4 h-4 text-accent shrink-0" /> PREMIUM FLAGSHIP SMARTPHONES
+              </span>
+              <span className="flex items-center gap-2">
+                <Laptop className="w-4 h-4 text-accent shrink-0" /> HIGH-PERFORMANCE GAMING LAPTOPS
+              </span>
+              <span className="flex items-center gap-2">
+                <Watch className="w-4 h-4 text-accent shrink-0" /> ADVANCED SMART WEARABLES
+              </span>
+              <span className="flex items-center gap-2">
+                <Headphones className="w-4 h-4 text-accent shrink-0" /> NOISE-CANCELLING AUDIO
+              </span>
+              <span className="flex items-center gap-2">
+                <Plug className="w-4 h-4 text-accent shrink-0" /> ULTRA-FAST SMART CHARGERS
+              </span>
+              <span className="flex items-center gap-2">
+                <Home className="w-4 h-4 text-accent shrink-0" /> SMART HOME APPLIANCES
+              </span>
+            </div>
+          </div>
+
+          {/* Row 3: Left Direction */}
+          <div className="w-full overflow-hidden">
+            <div className="flex animate-marquee whitespace-nowrap gap-16 text-xs font-semibold text-white/70 tracking-widest uppercase items-center">
+              <span className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-accent shrink-0" /> UP TO 40% OFF NEW ARRIVALS
+              </span>
+              <span className="flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-accent shrink-0" /> 0% EMI ON SELECTED CARDS
+              </span>
+              <span className="flex items-center gap-2">
+                <RefreshCw className="w-4 h-4 text-accent shrink-0" /> 7-DAY EASY REPLACEMENT POLICY
+              </span>
+              <span className="flex items-center gap-2">
+                <Gift className="w-4 h-4 text-accent shrink-0" /> FREE DAMAGE PROTECTION WARRANTY
+              </span>
+              <span className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-accent shrink-0" /> SAME-DAY EXPRESS DELIVERY
+              </span>
+              <span className="flex items-center gap-2">
+                <Star className="w-4 h-4 text-accent shrink-0" /> EXCLUSIVE MEMBER LOYALTY REWARDS
+              </span>
+              
+              {/* Duplicate for seamless infinite loop */}
+              <span className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-accent shrink-0" /> UP TO 40% OFF NEW ARRIVALS
+              </span>
+              <span className="flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-accent shrink-0" /> 0% EMI ON SELECTED CARDS
+              </span>
+              <span className="flex items-center gap-2">
+                <RefreshCw className="w-4 h-4 text-accent shrink-0" /> 7-DAY EASY REPLACEMENT POLICY
+              </span>
+              <span className="flex items-center gap-2">
+                <Gift className="w-4 h-4 text-accent shrink-0" /> FREE DAMAGE PROTECTION WARRANTY
+              </span>
+              <span className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-accent shrink-0" /> SAME-DAY EXPRESS DELIVERY
+              </span>
+              <span className="flex items-center gap-2">
+                <Star className="w-4 h-4 text-accent shrink-0" /> EXCLUSIVE MEMBER LOYALTY REWARDS
+              </span>
+            </div>
+          </div>
+
         </div>
       </section>
 

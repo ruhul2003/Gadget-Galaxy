@@ -3,38 +3,38 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Leaf, Users, ShieldCheck, Heart, Tractor, ArrowRight } from "lucide-react";
+import { Cpu, Sparkles, Users, ShieldCheck, Heart, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 export default function AboutPage() {
   const values = [
     {
-      icon: Tractor,
-      title: "Empowering Farmers",
-      desc: "We give rural farmers direct digital storefronts, bypassing middlemen to secure 100% of their market value."
+      icon: Cpu,
+      title: "Empowering Tech Sellers",
+      desc: "We give authorized local tech vendors and makers direct digital storefronts, eliminating intermediaries to ensure fair retail earnings."
     },
     {
       icon: ShieldCheck,
-      title: "Formalin-Free Quality",
-      desc: "Our products are shipped directly from farms, ensuring natural organic quality and complete safety."
+      title: "100% Original Products",
+      desc: "Our gadgets are sourced directly from official brand distributors, ensuring authentic tech quality, safe shipping, and valid warranties."
     },
     {
       icon: Users,
       title: "Community Trust",
-      desc: "Building a transparent Bridge between urban households in Dhaka and rural farmers across Bangladesh."
+      desc: "Building a reliable, transparent bridge between local tech enthusiasts and verified electronics merchants."
     },
     {
       icon: Heart,
-      title: "Fair Pricing",
-      desc: "Eliminating commissions and unfair negotiations, ensuring fair retail prices for buyers and optimal yields for sellers."
+      title: "AI-Optimized Fair Deals",
+      desc: "Eliminating marked-up middleman pricing, ensuring customers get competitive rates and vendors secure optimal sales value."
     }
   ];
 
   return (
     <div className="min-h-[calc(100vh-75px)] bg-bg-sand font-sans pb-16">
       
-      {                  }
-      <section className="relative bg-gradient-to-br from-[#275239] via-[#467756] to-[#76aa7b] text-white py-16 md:py-20 text-center">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-primary text-white py-16 md:py-20 text-center">
         <div className="container max-w-[800px] mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -42,7 +42,7 @@ export default function AboutPage() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-5"
           >
-            <Leaf className="w-4 h-4 text-accent" />
+            <Sparkles className="w-4 h-4 text-accent" />
             <span>Our Mission & Vision</span>
           </motion.div>
           <motion.h1
@@ -64,9 +64,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {                       }
+      {/* Story Section */}
       <section className="container max-w-[950px] mx-auto px-6 pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-white border border-border-light rounded-3xl p-8 sm:p-12 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-card-white border border-border-light rounded-3xl p-8 sm:p-12 shadow-sm">
           <div>
             <h2 className="font-serif text-3xl font-bold text-primary mb-5">Our Story</h2>
             <p className="text-text-muted text-sm leading-relaxed mb-4">
@@ -96,7 +96,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {                         }
+      {/* Values Section */}
       <section className="container max-w-[950px] mx-auto px-6 pt-16">
         <h2 className="font-serif text-3xl font-bold text-primary text-center mb-10">Our Core Values</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -104,7 +104,7 @@ export default function AboutPage() {
             <motion.div
               key={idx}
               whileHover={{ y: -5 }}
-              className="bg-white border border-border-light rounded-2xl p-6 sm:p-8 hover:border-secondary transition shadow-sm"
+              className="bg-card-white border border-border-light rounded-2xl p-6 sm:p-8 hover:border-secondary transition shadow-sm"
             >
               <div className="w-12 h-12 bg-primary-light text-primary rounded-xl flex items-center justify-center mb-5 border border-primary/10">
                 <val.icon className="w-6 h-6" />
@@ -116,7 +116,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {                 }
+      {/* Call to Action Section */}
       <section className="container max-w-[950px] mx-auto px-6 pt-16">
         <div className="bg-gradient-primary rounded-[2rem] p-8 sm:p-12 text-center text-white shadow-md relative overflow-hidden">
           <div className="relative z-10 max-w-xl mx-auto">

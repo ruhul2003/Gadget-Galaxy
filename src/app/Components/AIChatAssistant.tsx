@@ -48,7 +48,7 @@ export default function AIChatAssistant() {
         {
           id: "welcome",
           role: "assistant",
-          content: `Hi ${user ? user.name.split(" ")[0] : "there"}! 👋 Welcome to Gadget Galaxy AI Assistant. I can help you search for the latest gadgets, compare device specifications, check your cart, or answer platform questions. How can I help you today?`
+          content: `Hi ${user ? user.name.split(" ")[0] : "there"}! Welcome to Gadget Galaxy AI Assistant. I can help you search for the latest gadgets, compare device specifications, check your cart, or answer platform questions. How can I help you today?`
         }
       ]);
     }
@@ -106,7 +106,7 @@ export default function AIChatAssistant() {
         {
           id: (Date.now() + 1).toString(),
           role: "assistant",
-          content: "❌ Sorry, I'm having trouble connecting. Please make sure the Gemini API key is configured correctly in .env.local.",
+          content: "Sorry, I'm having trouble connecting. Please make sure the Gemini API key is configured correctly in .env.local.",
         },
       ]);
     } finally {

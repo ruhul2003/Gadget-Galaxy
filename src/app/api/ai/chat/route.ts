@@ -103,7 +103,7 @@ export async function POST(request: Request) {
       ) {
         if (!currentUser) {
           return NextResponse.json({
-            response: "🔒 Please sign in to view your shopping cart, check checkout status, or view recent order history. You can sign up at [/signup](file:///signup) or log in at [/login](file:///login).",
+            response: "Please sign in to view your shopping cart, check checkout status, or view recent order history. You can sign up at [/signup](file:///signup) or log in at [/login](file:///login).",
             suggestedPrompts: [
               "What is Gadget Galaxy?",
               "Browse shop"
@@ -121,18 +121,18 @@ export async function POST(request: Request) {
         let ordersText = "";
 
         if (cart && cart.items.length > 0) {
-          cartText = `🛒 **Your Current Cart:**\n` + cart.items.map((i: any) => `• ${i.product?.name || "Unknown Product"} (x${i.quantity}) - ${i.product?.price || 0} BDT`).join("\n");
+          cartText = `**Your Current Cart:**\n` + cart.items.map((i: any) => `• ${i.product?.name || "Unknown Product"} (x${i.quantity}) - ${i.product?.price || 0} BDT`).join("\n");
         } else {
-          cartText = "🛒 Your cart is currently empty.";
+          cartText = "Your cart is currently empty.";
         }
 
         if (orders && orders.length > 0) {
-          ordersText = `\n\n📦 **Your Recent Orders:**\n` + orders.map((o: any, idx: number) => {
+          ordersText = `\n\n**Your Recent Orders:**\n` + orders.map((o: any, idx: number) => {
             const itemsStr = o.items.map((i: any) => `${i.product?.name || "Unknown Product"} (x${i.quantity})`).join(", ");
             return `${idx + 1}. Order ID: ...${o._id.toString().slice(-6)} | Total: ${o.totalAmount} BDT | Status: **${o.orderStatus.toUpperCase()}** (${itemsStr})`;
           }).join("\n");
         } else {
-          ordersText = "\n\n📦 You have no recent orders.";
+          ordersText = "\n\nYou have no recent orders.";
         }
 
         return NextResponse.json({
@@ -235,7 +235,7 @@ export async function POST(request: Request) {
         lowerMessage.includes("gadget galaxy")
       ) {
         return NextResponse.json({
-          response: `🌌 **Welcome to Gadget Galaxy!**\n\n` +
+          response: `**Welcome to Gadget Galaxy!**\n\n` +
             `We are a premium platform offering a curated marketplace for laptops, smartphones, smartwatches, tech accessories, and smart home appliances.\n\n` +
             `**Key Features:**\n` +
             `• **Verified Sellers**: Browse high-quality listings from trusted local vendors.\n` +
@@ -252,7 +252,7 @@ export async function POST(request: Request) {
 
       // Default fallback
       return NextResponse.json({
-        response: `Hello! I am your **Gadget Galaxy AI Assistant** 🌌\n\n` +
+        response: `Hello! I am your **Gadget Galaxy AI Assistant**\n\n` +
           `I can help you look up premium electronics, find tech specs, check your cart, or guide you through placing an order. How can I help you today?`,
         suggestedPrompts: [
           "Browse categories",

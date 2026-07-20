@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cpu, Wheat, Tractor, AlertCircle, CheckCircle } from "lucide-react";
+import { Cpu, AlertCircle, CheckCircle, MapPin, Phone, Mail } from "lucide-react";
 
                                                                                      
 const Facebook = ({ className }: { className?: string }) => (
@@ -60,12 +60,12 @@ export default function Footer() {
   };
 
   const categories = [
-    { name: "Fruits", slug: "fruits" },
-    { name: "Vegetables", slug: "vegetables" },
-    { name: "Dairy & Milk", slug: "dairy" },
-    { name: "Handicrafts", slug: "handicrafts" },
-    { name: "Seeds & Fertilizer", slug: "seeds" },
-    { name: "Livestock", slug: "livestock" },
+    { name: "Smartphones", slug: "smartphones" },
+    { name: "Laptops", slug: "laptops" },
+    { name: "Wearables", slug: "wearables" },
+    { name: "Audio Devices", slug: "audio" },
+    { name: "Accessories", slug: "accessories" },
+    { name: "Smart Home", slug: "smart-home" },
   ];
 
   const quickLinks = [
@@ -84,7 +84,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#1b3327] text-[#e6ece8] border-t border-[#2e5a44]/30 pt-16 pb-8 relative overflow-hidden font-sans">
+    <footer className="bg-slate-950 text-slate-100 border-t border-slate-900 pt-16 pb-8 relative overflow-hidden font-sans">
       {                                               }
       <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
@@ -102,7 +102,7 @@ export default function Footer() {
                 গ্যাজেট গ্যালাক্সি
               </span>
             </Link>
-            <p className="text-sm text-[#a2b5ab] leading-relaxed mt-2">
+            <p className="text-sm text-slate-400 leading-relaxed mt-2">
               Your ultimate destination for premium gadgets, smartphones, laptops, smart home devices, and top-tier tech accessories.
             </p>
             {/* Contact info list */}
@@ -111,45 +111,45 @@ export default function Footer() {
                 <motion.a
                   key={idx}
                   href={social.link}
-                  whileHover={{ scale: 1.15, rotate: 5, backgroundColor: "#2e5a44" }}
+                  whileHover={{ scale: 1.15, rotate: 5, backgroundColor: "var(--primary)" }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-full bg-[#244233] flex items-center justify-center border border-[#2e5a44]/30 hover:border-accent/50 transition-colors group"
+                  className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center border border-slate-800/55 hover:border-accent/50 transition-colors group"
                   title={social.name}
                 >
-                  <social.icon className="w-4.5 h-4.5 text-[#a2b5ab] group-hover:text-white transition-colors" />
+                  <social.icon className="w-4.5 h-4.5 text-slate-400 group-hover:text-white transition-colors" />
                 </motion.a>
               ))}
             </div>
             {/* Contact Details */}
-            <div className="flex flex-col gap-2 text-xs text-[#a2b5ab] mt-4 border-t border-[#2e5a44]/30 pt-4">
+            <div className="flex flex-col gap-2 text-xs text-slate-400 mt-4 border-t border-slate-900 pt-4">
               <div className="flex items-center gap-2">
-                <span>📍</span>
+                <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>Mirpur 10, Dhaka, Bangladesh</span>
               </div>
               <div className="flex items-center gap-2">
-                <span>📞</span>
+                <Phone className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>+880 1711-223344</span>
               </div>
               <div className="flex items-center gap-2">
-                <span>✉️</span>
+                <Mail className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>support@gadgetgalaxy.com</span>
               </div>
             </div>
           </div>
 
-          {                 }
+          {/* Quick Links */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-serif text-lg font-bold text-white tracking-wide border-b border-[#2e5a44]/40 pb-2">
+            <h3 className="font-serif text-lg font-bold text-white tracking-wide border-b border-slate-800/40 pb-2">
               Quick Links
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-[#a2b5ab]">
+            <ul className="flex flex-col gap-2.5 text-sm text-slate-400">
               {quickLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
                     href={link.href}
                     className="hover:text-accent transition-colors flex items-center gap-1.5 group"
                   >
-                    <Wheat className="w-3.5 h-3.5 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 text-accent shrink-0" />
+                    <Cpu className="w-3.5 h-3.5 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 text-accent shrink-0" />
                     <span className="group-hover:translate-x-1 transition-transform duration-200">
                       {link.name}
                     </span>
@@ -159,19 +159,19 @@ export default function Footer() {
             </ul>
           </div>
 
-          {                      }
+          {/* Tech Categories */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-serif text-lg font-bold text-white tracking-wide border-b border-[#2e5a44]/40 pb-2">
-              Rural Categories
+            <h3 className="font-serif text-lg font-bold text-white tracking-wide border-b border-slate-800/40 pb-2">
+              Tech Categories
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-[#a2b5ab]">
+            <ul className="flex flex-col gap-2.5 text-sm text-slate-400">
               {categories.map((cat, idx) => (
                 <li key={idx}>
                   <Link
                     href={`/shop?category=${cat.slug}`}
                     className="hover:text-accent transition-colors flex items-center gap-1.5 group"
                   >
-                    <Tractor className="w-3.5 h-3.5 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 text-accent shrink-0" />
+                    <Cpu className="w-3.5 h-3.5 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 text-accent shrink-0" />
                     <span className="group-hover:translate-x-1 transition-transform duration-200">
                       {cat.name}
                     </span>
@@ -183,11 +183,11 @@ export default function Footer() {
 
           {/* Newsletter / Working Form */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-serif text-lg font-bold text-white tracking-wide border-b border-[#2e5a44]/40 pb-2">
+            <h3 className="font-serif text-lg font-bold text-white tracking-wide border-b border-slate-800/40 pb-2">
               Newsletter
             </h3>
-            <p className="text-sm text-[#a2b5ab] leading-relaxed">
-              Subscribe to get seasonal harvest updates, special farm discounts, and recipe ideas.
+            <p className="text-sm text-slate-400 leading-relaxed">
+              Subscribe to get the latest gadget releases, exclusive tech discounts, and reviews.
             </p>
 
             <div className="relative mt-2">
@@ -211,12 +211,12 @@ export default function Footer() {
                           if (status === "error") setStatus("idle");
                         }}
                         disabled={status === "loading"}
-                        className="w-full px-4 py-2.5 pr-12 rounded-lg bg-[#244233] text-white placeholder-[#64756c] text-sm border border-[#2e5a44]/40 focus:border-accent focus:outline-none transition-colors"
+                        className="w-full px-4 py-2.5 pr-12 rounded-lg bg-slate-900 text-white placeholder-slate-500 text-sm border border-slate-800/80 focus:border-accent focus:outline-none transition-colors"
                       />
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="absolute right-1 px-3 py-1.5 rounded-md bg-accent text-[#222d27] font-bold text-xs hover:bg-[#cf9410] active:scale-95 transition-all flex items-center justify-center min-w-[50px]"
+                        className="absolute right-1 px-3 py-1.5 rounded-md bg-accent text-slate-950 font-bold text-xs hover:bg-[#cf9410] active:scale-95 transition-all flex items-center justify-center min-w-[50px]"
                       >
                         {status === "loading" ? (
                           <div className="w-4 h-4 border-2 border-[#222d27] border-t-transparent rounded-full animate-spin"></div>
@@ -243,7 +243,7 @@ export default function Footer() {
                     initial={{ opacity: 0, scale: 0.9, y: 10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="bg-[#244233] border border-accent/40 rounded-lg p-4 flex flex-col items-center text-center gap-2"
+                    className="bg-slate-900 border border-accent/40 rounded-lg p-4 flex flex-col items-center text-center gap-2"
                   >
                     <motion.div
                       initial={{ scale: 0 }}
@@ -256,8 +256,8 @@ export default function Footer() {
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                       Successfully Joined!
                     </h4>
-                    <p className="text-xs text-[#a2b5ab]">
-                      Thank you for joining our farm-to-table network. Check your inbox soon!
+                    <p className="text-xs text-slate-400">
+                      Thank you for joining our tech-store newsletter. Check your inbox soon!
                     </p>
                     <button
                       onClick={() => setStatus("idle")}
@@ -273,10 +273,10 @@ export default function Footer() {
         </div>
 
         {/* Middle Divider */}
-        <div className="border-t border-[#2e5a44]/30 my-8"></div>
+        <div className="border-t border-slate-900 my-8"></div>
 
         {/* Footer Bottom info */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#a2b5ab]">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-center sm:text-left">
             <span>© {new Date().getFullYear()} Gadget Galaxy. All Rights Reserved.</span>
             <div className="flex items-center gap-4 mt-2 sm:mt-0 justify-center">
@@ -291,12 +291,12 @@ export default function Footer() {
               </Link>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-[#244233] border border-[#2e5a44]/30 px-3 py-1.5 rounded-full">
+          <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
             </span>
-            <span className="text-[#e6ece8]/90 font-medium">Empowering 100,000+ tech enthusiasts</span>
+            <span className="text-slate-200 font-medium">Empowering 100,000+ tech enthusiasts</span>
           </div>
         </div>
       </div>

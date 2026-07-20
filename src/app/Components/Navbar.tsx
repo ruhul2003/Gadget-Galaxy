@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Cpu, Bell, ShoppingCart, User, Menu, X, Inbox, Mail, Sparkles, ChevronDown, Sun, Moon } from "lucide-react";
@@ -25,6 +25,20 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+
+  const notificationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (notificationRef.current && !notificationRef.current.contains(event.target as Node)) {
+        setShowNotifications(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -134,7 +148,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 w-full ${
         scrolled
-          ? "bg-white/80 backdrop-blur-lg border-b border-border-light/85 shadow-lg py-2.5"
+          ? "bg-card-white/80 backdrop-blur-lg border-b border-border-light/85 shadow-lg py-2.5"
           : "bg-transparent border-b border-transparent py-4.5"
       }`}
     >
@@ -188,7 +202,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute left-0 mt-1.5 w-48 bg-white/90 backdrop-blur-md border border-border-light rounded-xl shadow-lg py-2 z-50 overflow-hidden"
+                        className="absolute left-0 mt-1.5 w-48 bg-card-white/90 backdrop-blur-md border border-border-light rounded-xl shadow-lg py-2 z-50 overflow-hidden"
                       >
                         {link.subLinks.map((sub) => {
                           const isSubActive = pathname === sub.href;
@@ -254,7 +268,7 @@ export default function Navbar() {
           {user ? (
             <div className="flex items-center gap-3">
               {/* Notifications Trigger */}
-              <div className="relative">
+              <div className="relative" ref={notificationRef}>
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -283,7 +297,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 15, scale: 0.95 }}
                       transition={{ duration: 0.15, ease: "easeOut" }}
-                      className="absolute top-12 right-0 bg-white/95 backdrop-blur-md border border-border-light rounded-xl shadow-xl w-[320px] p-4.5 z-50 origin-top-right overflow-hidden"
+                      className="absolute top-12 right-0 bg-card-white/95 backdrop-blur-md border border-border-light rounded-xl shadow-xl w-[320px] p-4.5 z-50 origin-top-right overflow-hidden"
                     >
                       <div className="flex items-center justify-between border-b border-border-light pb-2.5 mb-2.5">
                         <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-earth">
@@ -354,7 +368,7 @@ export default function Navbar() {
                     className="inline-flex items-center gap-1.5 px-4 py-2 bg-secondary text-white hover:bg-secondary-hover rounded-lg text-xs font-bold transition duration-200"
                   >
                     <User className="w-4 h-4" />
-                    Farmer Dashboard
+                    Seller Dashboard
                   </Link>
                 </motion.div>
               )}
@@ -425,7 +439,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 220 }}
-              className="fixed right-0 top-0 bottom-0 w-[300px] bg-white shadow-2xl z-50 p-6 md:hidden flex flex-col justify-between"
+              className="fixed right-0 top-0 bottom-0 w-[300px] bg-card-white shadow-2xl z-50 p-6 md:hidden flex flex-col justify-between border-l border-border-light/20"
             >
               <div className="flex flex-col gap-6">
                 {/* Drawer Header */}
@@ -528,7 +542,7 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)}
                         className="w-full py-2.5 bg-secondary text-white font-bold text-center rounded-lg text-sm hover:bg-secondary-hover transition"
                       >
-                        Farmer Dashboard
+                        Seller Dashboard
                       </Link>
                     )}
                     {user.role === "admin" && (

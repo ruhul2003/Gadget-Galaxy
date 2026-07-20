@@ -96,7 +96,7 @@ export default function PersonalShopperPage() {
       }
 
       if (successCount === result.items.length) {
-        toast.success("🎉 Added all suggested items to your cart!");
+        toast.success("Added all suggested items to your cart!");
         router.push("/cart");
       } else if (successCount > 0) {
         toast.success(`Added ${successCount} items to your cart.`);

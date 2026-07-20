@@ -528,50 +528,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Row 3: Left Direction */}
-          <div className="w-full overflow-hidden">
-            <div className="flex animate-marquee whitespace-nowrap gap-16 text-xs font-semibold text-white/70 tracking-widest uppercase items-center">
-              <span className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-accent shrink-0" /> UP TO 40% OFF NEW ARRIVALS
-              </span>
-              <span className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-accent shrink-0" /> 0% EMI ON SELECTED CARDS
-              </span>
-              <span className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-accent shrink-0" /> 7-DAY EASY REPLACEMENT POLICY
-              </span>
-              <span className="flex items-center gap-2">
-                <Gift className="w-4 h-4 text-accent shrink-0" /> FREE DAMAGE PROTECTION WARRANTY
-              </span>
-              <span className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-accent shrink-0" /> SAME-DAY EXPRESS DELIVERY
-              </span>
-              <span className="flex items-center gap-2">
-                <Star className="w-4 h-4 text-accent shrink-0" /> EXCLUSIVE MEMBER LOYALTY REWARDS
-              </span>
-              
-              {/* Duplicate for seamless infinite loop */}
-              <span className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-accent shrink-0" /> UP TO 40% OFF NEW ARRIVALS
-              </span>
-              <span className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-accent shrink-0" /> 0% EMI ON SELECTED CARDS
-              </span>
-              <span className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-accent shrink-0" /> 7-DAY EASY REPLACEMENT POLICY
-              </span>
-              <span className="flex items-center gap-2">
-                <Gift className="w-4 h-4 text-accent shrink-0" /> FREE DAMAGE PROTECTION WARRANTY
-              </span>
-              <span className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-accent shrink-0" /> SAME-DAY EXPRESS DELIVERY
-              </span>
-              <span className="flex items-center gap-2">
-                <Star className="w-4 h-4 text-accent shrink-0" /> EXCLUSIVE MEMBER LOYALTY REWARDS
-              </span>
-            </div>
-          </div>
-
         </div>
       </section>
 

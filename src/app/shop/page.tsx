@@ -7,6 +7,7 @@ import { Cpu, MapPin, Star, Heart, Layers } from "lucide-react";
 import Image from "next/image";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCompare } from "@/context/CompareContext";
+import FlashDealsBanner from "@/app/Components/FlashDealsBanner";
 
 interface CategoryType {
   _id: string;
@@ -99,10 +100,12 @@ function ShopContent() {
 
   return (
     <div className="w-[95%] mx-auto px-2 sm:px-4 py-8 sm:py-10">
-      <div className="mb-8">
+      <div className="mb-6">
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-text-earth tracking-tight mb-1">Tech Marketplace</h2>
         <p className="text-text-muted text-xs sm:text-sm">Browse authentic gadgets, devices, and accessories from verified sellers</p>
       </div>
+
+      <FlashDealsBanner />
 
       <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8">
         {/* Sidebar Filters */}

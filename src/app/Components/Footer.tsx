@@ -88,18 +88,17 @@ export default function Footer() {
       {                                               }
       <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
-      <div className="container relative z-10 mx-auto px-6 max-w-[1200px]">
-        {               }
+      <div className="w-[95%] relative z-10 mx-auto px-2 sm:px-4">
+        {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {                   }
+          {/* Brand info */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <Cpu className="w-6 h-6 text-accent" />
-              <span className="font-serif text-2xl font-bold text-white tracking-tight">
-                Gadget Galaxy
-              </span>
-              <span className="text-[10px] bg-accent/20 text-accent border border-accent/30 px-1.5 py-0.5 rounded font-bold">
-                গ্যাজেট গ্যালাক্সি
+              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center border border-white/10">
+                <Cpu className="w-4.5 h-4.5 text-accent" />
+              </div>
+              <span className="font-serif text-xl font-bold text-white tracking-tight">
+                Gadget<span className="text-accent font-light">Galaxy</span>
               </span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mt-2">
@@ -216,10 +215,10 @@ export default function Footer() {
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="absolute right-1 px-3 py-1.5 rounded-md bg-accent text-slate-950 font-bold text-xs hover:bg-[#cf9410] active:scale-95 transition-all flex items-center justify-center min-w-[50px]"
+                        className="absolute right-1 px-3.5 py-1.5 rounded-md bg-white text-slate-900 font-semibold text-xs hover:bg-slate-200 transition-colors flex items-center justify-center min-w-[50px] cursor-pointer"
                       >
                         {status === "loading" ? (
-                          <div className="w-4 h-4 border-2 border-[#222d27] border-t-transparent rounded-full animate-spin"></div>
+                          <div className="w-3.5 h-3.5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin"></div>
                         ) : (
                           "Join"
                         )}

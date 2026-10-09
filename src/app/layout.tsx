@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import Navbar from "@/app/Components/Navbar";
 import Footer from "@/app/Components/Footer";
 import { Toaster } from "react-hot-toast";
@@ -24,17 +25,19 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <AuthProvider>
-            <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <div className="flex-grow">
-              <PageAnimatePresence>
-                {children}
-              </PageAnimatePresence>
-            </div>
-            <Footer />
-            <AIChatAssistant />
-            <BackToTop />
-          </div>
+            <WishlistProvider>
+              <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <div className="flex-grow">
+                  <PageAnimatePresence>
+                    {children}
+                  </PageAnimatePresence>
+                </div>
+                <Footer />
+                <AIChatAssistant />
+                <BackToTop />
+              </div>
+            </WishlistProvider>
           <Toaster 
             position="top-center" 
             toastOptions={{

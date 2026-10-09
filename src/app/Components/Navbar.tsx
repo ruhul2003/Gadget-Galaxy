@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Cpu, Bell, ShoppingCart, User, Menu, X, Inbox, Mail, Sparkles, ChevronDown, Sun, Moon } from "lucide-react";
+import { Cpu, Bell, ShoppingCart, User, Menu, X, Inbox, Mail, Sparkles, ChevronDown, Sun, Moon, Heart } from "lucide-react";
 
 interface NavLink {
   name: string;
@@ -18,6 +19,7 @@ interface NavLink {
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { wishlistCount } = useWishlist();
   const pathname = usePathname();
   const [cartCount, setCartCount] = useState(0);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -130,10 +132,10 @@ export default function Navbar() {
       name: "Explore",
       subLinks: infoLinks,
     },
+    { name: "Wishlist", href: "/wishlist", count: wishlistCount },
     ...(user && user.role === "customer"
       ? [
           { name: "Cart", href: "/cart", count: cartCount },
-          { name: "Wishlist", href: "/dashboard/buyer" },
         ]
       : []),
     ...(user && user.role === "seller"

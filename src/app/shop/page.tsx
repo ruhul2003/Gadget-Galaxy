@@ -3,11 +3,12 @@
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Cpu, MapPin, Star, Heart, Layers } from "lucide-react";
+import { Cpu, MapPin, Star, Heart, Layers, Eye } from "lucide-react";
 import Image from "next/image";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCompare } from "@/context/CompareContext";
 import FlashDealsBanner from "@/app/Components/FlashDealsBanner";
+import QuickViewModal, { QuickViewProduct } from "@/app/Components/QuickViewModal";
 
 interface CategoryType {
   _id: string;
@@ -37,6 +38,7 @@ function ShopContent() {
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { addToCompare, isInCompare, removeFromCompare } = useCompare();
   const searchParams = useSearchParams();
+  const [quickViewProduct, setQuickViewProduct] = useState<QuickViewProduct | null>(null);
 
                   
   const [search, setSearch] = useState(searchParams.get("search") || "");
@@ -295,6 +297,27 @@ function ShopContent() {
                       >
                         <Heart className={`w-3.5 h-3.5 ${isInWishlist(product._id) ? "fill-current" : ""}`} />
                       </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setQuickViewProduct({
+                            _id: product._id,
+                            name: product.name,
+                            price: product.price,
+                            images: product.images,
+                            description: product.description || product.shortDescription || "",
+                            category: product.category,
+                            ratings: product.ratings,
+                            district: product.district,
+                          });
+                        }}
+                        className="absolute top-10 right-2.5 p-1.5 rounded-full backdrop-blur-md transition-all shadow-sm z-20 cursor-pointer bg-card-white/85 text-text-muted hover:text-text-earth hover:bg-card-white"
+                        title="Quick preview"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
                       <span className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-medium bg-slate-900/80 text-white backdrop-blur-sm flex items-center gap-1 z-10">
                         <MapPin className="w-2.5 h-2.5 text-blue-400" /> {product.district}
                       </span>
@@ -388,6 +411,11 @@ function ShopContent() {
           )}
         </section>
       </div>
+
+      <QuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </div>
   );
 }

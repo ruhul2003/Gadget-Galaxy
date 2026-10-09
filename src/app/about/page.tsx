@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Cpu, Sparkles, Users, ShieldCheck, Heart, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import TechFAQ from "@/app/Components/TechFAQ";
 
 export default function AboutPage() {
   const values = [
@@ -114,6 +115,11 @@ export default function AboutPage() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* Tech FAQ Section */}
+      <section className="container pt-12">
+        <TechFAQ />
       </section>
 
       {/* Call to Action Section */}

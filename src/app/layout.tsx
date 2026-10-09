@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { CompareProvider } from "@/context/CompareContext";
 import Navbar from "@/app/Components/Navbar";
 import Footer from "@/app/Components/Footer";
 import { Toaster } from "react-hot-toast";
 import PageAnimatePresence from "@/app/Components/PageAnimatePresence";
 import AIChatAssistant from "@/app/Components/AIChatAssistant";
 import BackToTop from "@/app/Components/BackToTop";
+import CompareDrawer from "@/app/Components/CompareDrawer";
 
 export const metadata: Metadata = {
   title: "Gadget-Galaxy - Ultimate Gadget & Tech Store",
@@ -26,17 +28,20 @@ export default function RootLayout({
         <ThemeProvider>
           <AuthProvider>
             <WishlistProvider>
-              <div className="flex flex-col min-h-screen">
-                <Navbar />
-                <div className="flex-grow">
-                  <PageAnimatePresence>
-                    {children}
-                  </PageAnimatePresence>
+              <CompareProvider>
+                <div className="flex flex-col min-h-screen">
+                  <Navbar />
+                  <div className="flex-grow">
+                    <PageAnimatePresence>
+                      {children}
+                    </PageAnimatePresence>
+                  </div>
+                  <Footer />
+                  <AIChatAssistant />
+                  <BackToTop />
+                  <CompareDrawer />
                 </div>
-                <Footer />
-                <AIChatAssistant />
-                <BackToTop />
-              </div>
+              </CompareProvider>
             </WishlistProvider>
           <Toaster 
             position="top-center" 

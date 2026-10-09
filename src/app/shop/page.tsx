@@ -3,9 +3,10 @@
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Cpu, MapPin, Star, Heart } from "lucide-react";
+import { Cpu, MapPin, Star, Heart, Layers } from "lucide-react";
 import Image from "next/image";
 import { useWishlist } from "@/context/WishlistContext";
+import { useCompare } from "@/context/CompareContext";
 
 interface CategoryType {
   _id: string;
@@ -33,6 +34,7 @@ interface ProductType {
 
 function ShopContent() {
   const { toggleWishlist, isInWishlist } = useWishlist();
+  const { addToCompare, isInCompare, removeFromCompare } = useCompare();
   const searchParams = useSearchParams();
 
                   
@@ -317,12 +319,40 @@ function ShopContent() {
                             BDT {product.price.toLocaleString()}
                           </span>
                         </div>
-                        <Link
-                          href={`/products/${product._id}`}
-                          className="px-3.5 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-md text-xs font-medium transition-colors"
-                        >
-                          Details
-                        </Link>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (isInCompare(product._id)) {
+                                removeFromCompare(product._id);
+                              } else {
+                                addToCompare({
+                                  _id: product._id,
+                                  name: product.name,
+                                  price: product.price,
+                                  image: product.images[0],
+                                  category: product.category?.name,
+                                  rating: product.ratings?.average,
+                                  district: product.district,
+                                });
+                              }
+                            }}
+                            className={`p-1.5 rounded-md border text-xs transition cursor-pointer ${
+                              isInCompare(product._id)
+                                ? "bg-secondary text-white border-secondary"
+                                : "border-border-light text-text-muted hover:text-secondary hover:border-secondary"
+                            }`}
+                            title={isInCompare(product._id) ? "Remove from compare" : "Add to compare"}
+                          >
+                            <Layers className="w-3.5 h-3.5" />
+                          </button>
+                          <Link
+                            href={`/products/${product._id}`}
+                            className="px-3.5 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-md text-xs font-medium transition-colors"
+                          >
+                            Details
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>

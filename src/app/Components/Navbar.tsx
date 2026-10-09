@@ -114,6 +114,8 @@ export default function Navbar() {
 
   const infoLinks = [
     { name: "About Gadget Galaxy", href: "/about" },
+    { name: "Trade-In Tech", href: "/trade-in" },
+    { name: "Warranty Verification", href: "/warranty-check" },
     { name: "Contact Support", href: "/contact" },
   ];
 

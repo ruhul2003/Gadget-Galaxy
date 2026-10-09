@@ -137,7 +137,7 @@ export default function CartPage() {
         <ShoppingCart className="w-16 h-16 text-primary/30 mb-4" />
         <h2 className="font-serif text-2xl font-bold text-text-earth mb-3">Your Cart is Empty</h2>
         <p className="text-text-muted text-sm max-w-sm mx-auto mb-6">
-          Looks like you haven't added any fresh village goods to your cart yet. Explore our fresh harvests and crafts!
+          Looks like you haven't added any gadgets or tech gear to your cart yet. Explore our latest devices and accessories!
         </p>
         <Link href="/shop" className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold hover:bg-primary-hover transition shadow-sm">
           <span>Start Shopping</span>
@@ -186,16 +186,16 @@ export default function CartPage() {
                               <h4 className="font-bold text-sm text-text-earth hover:text-primary transition-colors">
                                 <Link href={`/products/${prod._id}`}>{prod.name}</Link>
                               </h4>
-                              <p className="text-[11px] text-text-muted">Farmer: {prod.seller.name}</p>
+                              <p className="text-[11px] text-text-muted">Seller: {prod.seller?.name || "Verified Merchant"}</p>
                             </div>
                           </div>
                         </td>
-                        <td className="p-5 font-semibold text-sm">BDT {prod.price}</td>
+                        <td className="p-5 font-semibold text-sm">BDT {prod.price.toLocaleString()}</td>
                         <td className="p-5">
-                          <div className="flex items-center border border-border-light rounded bg-bg-sand w-fit">
+                          <div className="flex items-center border border-border-light rounded-lg bg-bg-sand w-fit">
                             <button
                               onClick={() => handleUpdateQuantity(prod._id, item.quantity - 1)}
-                              className="px-2.5 py-1 font-bold hover:bg-white transition"
+                              className="px-2.5 py-1 font-bold hover:bg-card-white transition rounded-l-lg cursor-pointer"
                               disabled={item.quantity <= 1}
                             >
                               -
@@ -203,20 +203,20 @@ export default function CartPage() {
                             <span className="px-3 text-xs font-bold">{item.quantity}</span>
                             <button
                               onClick={() => handleUpdateQuantity(prod._id, item.quantity + 1)}
-                              className="px-2.5 py-1 font-bold hover:bg-white transition"
+                              className="px-2.5 py-1 font-bold hover:bg-card-white transition rounded-r-lg cursor-pointer"
                               disabled={item.quantity >= prod.stock}
                             >
                               +
                             </button>
                           </div>
                         </td>
-                        <td className="p-5 font-bold text-primary text-sm">
-                          BDT {prod.price * item.quantity}
+                        <td className="p-5 font-bold text-text-earth text-sm">
+                          BDT {(prod.price * item.quantity).toLocaleString()}
                         </td>
                         <td className="p-5">
                           <button
                             onClick={() => handleRemoveItem(prod._id)}
-                            className="text-text-muted hover:text-danger p-2 hover:bg-red-50 rounded-lg transition"
+                            className="text-text-muted hover:text-danger p-2 hover:bg-danger-light rounded-lg transition cursor-pointer"
                             title="Remove item"
                           >
                             <Trash2 className="w-4 h-4 text-text-muted hover:text-danger shrink-0" />
@@ -231,12 +231,12 @@ export default function CartPage() {
           </div>
 
           <div className="flex justify-between items-center mt-2">
-            <Link href="/shop" className="text-sm font-bold text-primary hover:underline">
+            <Link href="/shop" className="text-sm font-semibold text-secondary hover:underline">
               ← Continue Shopping
             </Link>
             <button
               onClick={handleClearCart}
-              className="px-4 py-2 border border-danger text-danger hover:bg-danger hover:text-white rounded-lg text-xs font-bold transition cursor-pointer"
+              className="px-4 py-2 border border-danger/40 text-danger hover:bg-danger hover:text-white rounded-lg text-xs font-bold transition cursor-pointer"
             >
               Clear Entire Cart
             </button>
@@ -244,37 +244,52 @@ export default function CartPage() {
         </div>
 
         {/* Cart Summary Card */}
-        <div className="bg-white border border-border-light rounded-2xl p-6 sm:p-8 shadow-sm h-fit sticky top-24">
-          <h3 className="font-serif text-xl font-bold text-primary mb-6 border-b border-border-light pb-3">
-            Cart Summary
+        <div className="bg-card-white border border-border-light rounded-2xl p-6 sm:p-7 shadow-sm h-fit sticky top-24">
+          <h3 className="font-serif text-lg font-bold text-text-earth mb-5 border-b border-border-light pb-3">
+            Order Summary
           </h3>
           
-          <div className="space-y-4 text-sm">
+          {/* Free Shipping Progress */}
+          <div className="mb-5 p-3.5 bg-bg-sand rounded-xl border border-border-light">
+            <div className="flex justify-between text-xs font-medium text-text-earth mb-1.5">
+              <span>{subtotal >= 2000 ? "Free Shipping Unlocked!" : "Express Delivery"}</span>
+              <span className="font-bold text-secondary">
+                {subtotal >= 2000 ? "100%" : `${Math.min(100, Math.round((subtotal / 2000) * 100))}%`}
+              </span>
+            </div>
+            <div className="w-full bg-border-light h-2 rounded-full overflow-hidden">
+              <div
+                className="bg-secondary h-full rounded-full transition-all duration-300"
+                style={{ width: `${Math.min(100, (subtotal / 2000) * 100)}%` }}
+              />
+            </div>
+            {subtotal < 2000 && (
+              <p className="text-[11px] text-text-muted mt-2">
+                Add <strong className="text-text-earth">BDT {(2000 - subtotal).toLocaleString()}</strong> more to get <strong>Free Courier Delivery</strong>!
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3.5 text-sm">
             <div className="flex justify-between text-text-muted">
               <span>Subtotal</span>
-              <span className="font-semibold text-text-earth">BDT {subtotal}</span>
+              <span className="font-semibold text-text-earth">BDT {subtotal.toLocaleString()}</span>
             </div>
             <div className="flex justify-between text-text-muted">
               <span>Delivery Fee</span>
               <span className="font-semibold text-text-earth">
-                {shipping === 0 ? <span className="text-success font-bold">FREE</span> : `BDT ${shipping}`}
+                {subtotal >= 2000 ? <span className="text-success font-bold">FREE</span> : `BDT ${shipping}`}
               </span>
             </div>
-            
-            {shipping > 0 && (
-              <p className="text-[11px] text-text-muted bg-primary-light p-2.5 rounded-lg border border-primary/5">
-                Shop for <strong className="text-primary">BDT {1000 - subtotal}</strong> more to get <strong>FREE delivery</strong>!
-              </p>
-            )}
 
-            <div className="flex justify-between text-base font-extrabold text-primary border-t border-border-light pt-4 mt-4">
-              <span>Total Cost</span>
-              <span>BDT {total}</span>
+            <div className="flex justify-between text-base font-extrabold text-text-earth border-t border-border-light pt-4 mt-4">
+              <span>Estimated Total</span>
+              <span className="text-secondary font-black">BDT {(subtotal >= 2000 ? subtotal : total).toLocaleString()}</span>
             </div>
 
             <Link
               href="/checkout"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 bg-secondary hover:bg-secondary-hover text-white font-bold rounded-lg hover:scale-101 active:scale-99 transition mt-6 text-center cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl transition mt-5 text-center cursor-pointer shadow-sm"
             >
               <CreditCard className="w-4 h-4" />
               <span>Proceed to Checkout</span>

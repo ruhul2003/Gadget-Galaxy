@@ -108,6 +108,7 @@ export default function Navbar() {
   };
 
   const aiTools = [
+    { name: "Gadget Finder Quiz", href: "/gadget-finder" },
     ...(user ? [{ name: "AI Analyzer", href: "/analyzer" }] : []),
     ...(user && user.role === "customer" ? [{ name: "AI Shopper", href: "/shopper" }] : []),
   ];

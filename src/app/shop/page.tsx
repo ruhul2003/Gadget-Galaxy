@@ -3,8 +3,9 @@
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Cpu, MapPin, Star } from "lucide-react";
+import { Cpu, MapPin, Star, Heart } from "lucide-react";
 import Image from "next/image";
+import { useWishlist } from "@/context/WishlistContext";
 
 interface CategoryType {
   _id: string;
@@ -31,6 +32,7 @@ interface ProductType {
 }
 
 function ShopContent() {
+  const { toggleWishlist, isInWishlist } = useWishlist();
   const searchParams = useSearchParams();
 
                   
@@ -262,10 +264,33 @@ function ShopContent() {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-103"
                       />
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-card-white/90 text-text-earth backdrop-blur-sm border border-border-light">
+                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-card-white/90 text-text-earth backdrop-blur-sm border border-border-light z-10">
                         In Stock
                       </span>
-                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-medium bg-slate-900/80 text-white backdrop-blur-sm flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleWishlist({
+                            _id: product._id,
+                            name: product.name,
+                            price: product.price,
+                            image: product.images[0],
+                            category: product.category?.name,
+                            rating: product.ratings?.average,
+                          });
+                        }}
+                        className={`absolute top-2.5 right-2.5 p-1.5 rounded-full backdrop-blur-md transition-all shadow-sm z-20 cursor-pointer ${
+                          isInWishlist(product._id)
+                            ? "bg-danger text-white scale-105"
+                            : "bg-card-white/85 text-text-muted hover:text-danger hover:bg-card-white"
+                        }`}
+                        title={isInWishlist(product._id) ? "Remove from wishlist" : "Add to wishlist"}
+                      >
+                        <Heart className={`w-3.5 h-3.5 ${isInWishlist(product._id) ? "fill-current" : ""}`} />
+                      </button>
+                      <span className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-medium bg-slate-900/80 text-white backdrop-blur-sm flex items-center gap-1 z-10">
                         <MapPin className="w-2.5 h-2.5 text-blue-400" /> {product.district}
                       </span>
                     </div>

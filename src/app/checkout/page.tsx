@@ -194,7 +194,7 @@ export default function CheckoutPage() {
         <CheckCircle className="w-16 h-16 text-success mb-4" />
         <h2 className="font-serif text-3xl font-bold text-primary mb-3">Order Confirmed!</h2>
         <p className="text-text-muted text-sm max-w-md mx-auto mb-6">
-          Thank you for supporting village harvests! Your order has been placed successfully.
+          Thank you for shopping with Gadget Galaxy! Your order has been placed successfully.
         </p>
         
         <div className="bg-white border border-border-light rounded-xl p-5 max-w-sm w-full mx-auto mb-8 shadow-sm text-center">

@@ -148,35 +148,23 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 w-full ${
         scrolled
-          ? "bg-card-white/80 backdrop-blur-lg border-b border-border-light/85 shadow-lg py-2.5"
-          : "bg-transparent border-b border-transparent py-4.5"
+          ? "bg-card-white/85 backdrop-blur-md border-b border-border-light/80 shadow-sm py-2"
+          : "bg-transparent border-b border-transparent py-3"
       }`}
     >
-      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 flex items-center justify-between h-12">
+      <div className="w-[95%] mx-auto px-2 sm:px-4 flex items-center justify-between h-12">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <motion.div
-            whileHover={{ rotate: [0, -12, 12, -12, 0] }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-light text-primary"
-          >
-            <Cpu className="w-5 h-5 text-primary" />
-          </motion.div>
-          <div className="flex flex-col">
-            <span className="font-serif text-2xl font-black text-primary tracking-tight leading-none">
-              Gadget Galaxy
-            </span>
-            <span className="text-[10px] text-text-muted font-bold tracking-widest mt-0.5 uppercase">
-              premium tech & gadgets
-            </span>
+          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white dark:bg-card-white dark:text-white border border-border-light transition-transform duration-200 group-hover:scale-105">
+            <Cpu className="w-4.5 h-4.5" />
           </div>
-          <span className="hidden sm:inline-block text-[9px] bg-accent-light border border-accent/25 text-accent-hover px-1.5 py-0.5 rounded font-extrabold ml-1">
-            গ্যাজেট গ্যালাক্সি
+          <span className="font-serif text-xl font-bold tracking-tight text-text-earth">
+            Gadget<span className="text-secondary font-light">Galaxy</span>
           </span>
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-2">
+        <nav className="hidden md:flex items-center gap-1.5">
           {navLinks.map((link) => {
             if (link.subLinks) {
               const hasActiveChild = link.subLinks.some(sub => pathname === sub.href);
@@ -188,8 +176,8 @@ export default function Navbar() {
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <button
-                    className={`px-4 py-2 font-semibold text-sm transition-colors duration-200 rounded-lg flex items-center gap-1 cursor-pointer focus:outline-none ${
-                      hasActiveChild ? "text-primary font-bold bg-primary-light/40" : "text-text-muted hover:text-primary"
+                    className={`px-3.5 py-1.5 font-medium text-xs transition-colors duration-150 rounded-md flex items-center gap-1 cursor-pointer focus:outline-none ${
+                      hasActiveChild ? "text-primary font-semibold bg-primary-light" : "text-text-muted hover:text-text-earth"
                     }`}
                   >
                     <span>{link.name}</span>
@@ -198,11 +186,11 @@ export default function Navbar() {
                   <AnimatePresence>
                     {activeDropdown === link.name && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute left-0 mt-1.5 w-48 bg-card-white/90 backdrop-blur-md border border-border-light rounded-xl shadow-lg py-2 z-50 overflow-hidden"
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.12 }}
+                        className="absolute left-0 mt-1 w-44 bg-card-white/95 backdrop-blur-md border border-border-light rounded-lg shadow-md py-1.5 z-50 overflow-hidden"
                       >
                         {link.subLinks.map((sub) => {
                           const isSubActive = pathname === sub.href;
@@ -210,8 +198,8 @@ export default function Navbar() {
                             <Link
                               key={sub.href}
                               href={sub.href}
-                              className={`block px-4.5 py-2.5 text-xs font-semibold transition-colors ${
-                                isSubActive ? "text-primary bg-primary-light/60 font-bold" : "text-text-muted hover:text-primary hover:bg-bg-sand/65"
+                              className={`block px-3.5 py-2 text-xs transition-colors ${
+                                isSubActive ? "text-primary bg-primary-light font-medium" : "text-text-muted hover:text-text-earth hover:bg-bg-sand"
                               }`}
                             >
                               {sub.name}
@@ -230,22 +218,15 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href!}
-                className={`relative px-4 py-2 font-semibold text-sm transition-colors duration-200 rounded-lg flex items-center gap-1.5 ${
-                  isActive ? "text-primary font-bold" : "text-text-muted hover:text-primary"
+                className={`relative px-3.5 py-1.5 font-medium text-xs transition-colors duration-150 rounded-md flex items-center gap-1.5 ${
+                  isActive ? "text-primary font-semibold bg-primary-light" : "text-text-muted hover:text-text-earth"
                 }`}
               >
                 <span>{link.name}</span>
                 {link.count !== undefined && link.count > 0 && (
-                  <span className="bg-secondary text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none min-w-[16px] text-center">
+                  <span className="bg-secondary text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-tight min-w-[16px] text-center">
                     {link.count}
                   </span>
-                )}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-primary-light/65 rounded-lg -z-10"
-                    transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                  />
                 )}
               </Link>
             );
@@ -253,16 +234,15 @@ export default function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           {/* Theme Toggle Button */}
           <motion.button
-            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={toggleTheme}
-            className="p-2 rounded-xl text-text-muted hover:bg-bg-sand/30 hover:text-primary transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
+            className="p-1.5 rounded-lg text-text-muted hover:bg-bg-sand hover:text-text-earth transition-colors duration-150 cursor-pointer flex items-center justify-center shrink-0 border border-transparent hover:border-border-light"
             title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
-            {theme === "dark" ? <Sun className="w-5 h-5 text-amber-500 fill-amber-500/20" /> : <Moon className="w-5 h-5 text-indigo-400 fill-indigo-400/20" />}
+            {theme === "dark" ? <Sun className="w-4.5 h-4.5 text-amber-400" /> : <Moon className="w-4.5 h-4.5 text-slate-600" />}
           </motion.button>
 
           {user ? (
@@ -384,28 +364,24 @@ export default function Navbar() {
                 </motion.div>
               )}
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <button
                 onClick={logout}
-                className="hidden sm:inline-flex px-4 py-2 border border-border-light text-text-muted hover:bg-danger-light hover:border-danger/35 hover:text-danger rounded-lg text-xs font-bold transition duration-200 cursor-pointer"
+                className="hidden sm:inline-flex px-3 py-1.5 border border-border-light text-text-muted hover:text-danger hover:border-danger/30 rounded-lg text-xs font-medium transition cursor-pointer"
               >
                 Logout
-              </motion.button>
+              </button>
             </div>
           ) : (
-            <div className="hidden md:flex items-center gap-5">
-              <Link href="/login" className="font-semibold text-text-earth hover:text-primary transition-colors text-sm">
-                Login
+            <div className="hidden md:flex items-center gap-2">
+              <Link href="/login" className="font-medium text-text-muted hover:text-text-earth transition-colors text-xs px-3 py-1.5">
+                Log In
               </Link>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center justify-center px-4.5 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-bold shadow-sm hover:shadow transition duration-200"
-                >
-                  Join Marketplace
-                </Link>
-              </motion.div>
+              <Link
+                href="/signup"
+                className="inline-flex items-center justify-center px-3.5 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-medium transition duration-150"
+              >
+                Get Started
+              </Link>
             </div>
           )}
 

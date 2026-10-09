@@ -94,10 +94,10 @@ function ShopContent() {
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto px-6 py-8 sm:py-12">
+    <div className="w-[95%] mx-auto px-2 sm:px-4 py-8 sm:py-10">
       <div className="mb-8">
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-2">Village Marketplace</h2>
-        <p className="text-text-muted text-sm md:text-base">Direct harvests and crafts from rural communities</p>
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-text-earth tracking-tight mb-1">Tech Marketplace</h2>
+        <p className="text-text-muted text-xs sm:text-sm">Browse authentic gadgets, devices, and accessories from verified sellers</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8">
@@ -175,7 +175,7 @@ function ShopContent() {
           </div>
 
           <button
-            className="w-full py-2 bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-bold transition cursor-pointer"
+            className="w-full py-2 bg-transparent border border-border-light text-text-muted hover:text-text-earth hover:border-text-earth rounded-lg text-xs font-medium transition cursor-pointer"
             onClick={() => {
               setSearch("");
               setSelectedCategory("");
@@ -251,49 +251,52 @@ function ShopContent() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {products.map((product) => (
-                  <div key={product._id} className="group relative bg-white border border-border-light/40 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col h-full transition-all duration-350 cursor-pointer animate-fade-in">
-                    <div className="relative w-full aspect-[4/3] bg-slate-950 overflow-hidden">
+                  <div key={product._id} className="group bg-card-white border border-border-light rounded-xl overflow-hidden hover:border-secondary/40 hover:shadow-sm flex flex-col h-full transition-all duration-200">
+                    <div className="relative w-full aspect-[4/3] bg-bg-sand overflow-hidden">
                       <Image
                         src={product.images[0]}
                         alt={product.name}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-106"
+                        className="object-cover transition-transform duration-300 group-hover:scale-103"
                       />
-                      <span className="absolute top-3 left-3 bg-slate-950/75 backdrop-blur-md text-emerald-400 text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-emerald-500/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> In Stock
+                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-card-white/90 text-text-earth backdrop-blur-sm border border-border-light">
+                        In Stock
                       </span>
-                      <span className="absolute top-3 right-3 bg-slate-950/75 backdrop-blur-md text-white text-[10px] px-2.5 py-1 rounded-full font-semibold flex items-center gap-1 border border-white/10">
-                        <MapPin className="w-2.5 h-2.5 text-secondary" /> {product.district}
+                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-medium bg-slate-900/80 text-white backdrop-blur-sm flex items-center gap-1">
+                        <MapPin className="w-2.5 h-2.5 text-blue-400" /> {product.district}
                       </span>
                     </div>
 
-                    <div className="p-5 flex flex-col flex-grow">
-                      <span className="text-[9px] font-extrabold tracking-widest text-secondary uppercase mb-1">
-                        {product.category?.name || "Uncategorized"}
+                    <div className="p-4 flex flex-col flex-grow">
+                      <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1">
+                        {product.category?.name || "Gadget"}
                       </span>
-                      <h3 className="font-serif text-base font-bold text-text-earth mb-1 line-clamp-2 group-hover:text-primary transition-colors duration-200">
+                      <h3 className="font-serif text-sm font-bold text-text-earth mb-1 line-clamp-1 group-hover:text-secondary transition-colors">
                         <Link href={`/products/${product._id}`}>{product.name}</Link>
                       </h3>
-                      <div className="text-[10px] text-accent-hover mb-2 flex items-center gap-1 font-semibold">
-                        <Star className="w-3 h-3 fill-accent stroke-accent" /> {product.ratings.average || "New"} ({product.ratings.count || 0} reviews)
+                      <div className="text-[11px] text-amber-500 mb-2 flex items-center gap-1 font-medium">
+                        <Star className="w-3 h-3 fill-current" /> {product.ratings.average || "New"} <span className="text-text-muted font-normal">({product.ratings.count || 0})</span>
                       </div>
                       
-                      <p className="text-xs text-text-muted mb-4 line-clamp-2 leading-relaxed font-light">
+                      <p className="text-xs text-text-muted mb-4 line-clamp-2 leading-relaxed">
                         {product.shortDescription || product.description}
                       </p>
 
-                      <div className="flex items-center justify-between pt-3 mt-auto border-t border-border-light/30">
-                        <div className="font-serif text-base font-extrabold text-primary">
-                          BDT {product.price}
+                      <div className="flex items-center justify-between pt-3 mt-auto border-t border-border-light">
+                        <div>
+                          <span className="text-[10px] text-text-muted block">Price</span>
+                          <span className="text-sm font-extrabold text-text-earth">
+                            BDT {product.price.toLocaleString()}
+                          </span>
                         </div>
                         <Link
                           href={`/products/${product._id}`}
-                          className="inline-flex items-center justify-center px-4 py-1.5 bg-primary text-white hover:bg-primary-hover rounded-xl text-xs font-bold transition shadow-sm hover:shadow"
+                          className="px-3.5 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-md text-xs font-medium transition-colors"
                         >
-                          View Details
+                          Details
                         </Link>
                       </div>
                     </div>

@@ -71,6 +71,7 @@ export default function Footer() {
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "Shop All", href: "/shop" },
+    { name: "Track Order", href: "/track-order" },
     { name: "Warranty Verification", href: "/warranty-check" },
     { name: "My Cart", href: "/cart" },
     { name: "Become a Seller", href: "/signup" },

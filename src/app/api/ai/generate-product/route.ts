@@ -23,11 +23,11 @@ export async function POST(request: Request) {
     if (length === "long") lengthConstraint = "between 180 and 250 words";
 
     // Determine constraints based on template
-    let styleGuide = "emphasize health, pesticide-free, organic purity, and natural farming.";
+    let styleGuide = "emphasize performance, build quality, reliability, and warranty coverage.";
     if (template === "heritage") {
-      styleGuide = "emphasize traditional handcrafting, cultural heritage, village artisans, and generational history.";
+      styleGuide = "emphasize brand prestige, cutting-edge innovation, official authorization, and build quality.";
     } else if (template === "marketing") {
-      styleGuide = "emphasize premium luxury feel, rich taste/materials, value propositions, and direct direct-from-farmer benefits.";
+      styleGuide = "emphasize premium specs, high performance, value proposition, and direct-to-consumer tech deals.";
     }
 
     if (!GEMINI_API_KEY) {

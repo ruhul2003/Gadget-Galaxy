@@ -125,12 +125,11 @@ export default function AIChatAssistant() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="flex items-center gap-2 px-5 py-4 bg-primary text-white rounded-full shadow-2xl hover:bg-primary-hover transition-colors focus:outline-none cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-full shadow-lg hover:bg-primary-hover border border-border-light/20 transition-all text-xs font-semibold focus:outline-none cursor-pointer"
             id="open-ai-chat-btn"
           >
-            <Sparkles className="w-5 h-5 animate-pulse text-accent" />
-            <span className="font-semibold text-sm">Galaxy AI Assistant</span>
-            <MessageSquare className="w-5 h-5" />
+            <Sparkles className="w-4 h-4 text-accent" />
+            <span>AI Copilot</span>
           </motion.button>
         )}
       </AnimatePresence>

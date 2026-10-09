@@ -65,7 +65,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="container max-w-[950px] mx-auto px-6 pt-16">
+      <section className="container pt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-card-white border border-border-light rounded-3xl p-8 sm:p-12 shadow-sm">
           <div>
             <h2 className="font-serif text-3xl font-bold text-primary mb-5">Our Story</h2>
@@ -97,7 +97,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="container max-w-[950px] mx-auto px-6 pt-16">
+      <section className="container pt-16">
         <h2 className="font-serif text-3xl font-bold text-primary text-center mb-10">Our Core Values</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           {values.map((val, idx) => (
@@ -117,7 +117,7 @@ export default function AboutPage() {
       </section>
 
       {/* Call to Action Section */}
-      <section className="container max-w-[950px] mx-auto px-6 pt-16">
+      <section className="container pt-16">
         <div className="bg-gradient-primary rounded-[2rem] p-8 sm:p-12 text-center text-white shadow-md relative overflow-hidden">
           <div className="relative z-10 max-w-xl mx-auto">
             <h2 className="font-serif text-3xl font-bold mb-4">Join the Tech Revolution Today</h2>

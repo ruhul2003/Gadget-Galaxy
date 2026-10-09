@@ -43,18 +43,18 @@ export async function POST(request: Request) {
     const systemInstruction = `You are a professional tech sales consultant and marketplace analyst for Gadget Galaxy.
 Analyze the user's uploaded sales logs, expense sheets, inventory logs, or gadget specs.
 Your response MUST be a JSON object with the following fields:
-- summary: A concise, insightful summary paragraph explaining the crop status or sales efficiency based on the data.
+- summary: A concise, insightful summary paragraph explaining the inventory status or sales efficiency based on the data.
 - metrics: An array of objects, each representing an analyzed metric. Each object must have fields:
-  - name: string (e.g. "Total Harvest Weight")
-  - value: string (e.g. "450 kg")
+  - name: string (e.g. "Total Units Sold", "Average Margin")
+  - value: string (e.g. "124 Units", "BDT 18,500")
   - status: string ("Optimal", "Normal", "Underperforming", "Deficit")
   - advice: string (short advice for this metric)
-- risks: An array of strings representing potential risks or warnings (e.g. "Soil depletion danger", "Market pricing pressure").
-- actionItems: An array of 3-5 strings listing concrete agricultural or sales steps.
-- recommendedCategory: A string containing the category slug matching the most relevant marketplace category: "fruits", "vegetables", "dairy", "handicrafts", "seeds", or "livestock".`;
+- risks: An array of strings representing potential risks or warnings (e.g. "Inventory depreciation", "Supply chain delay").
+- actionItems: An array of 3-5 strings listing concrete retail or inventory optimization steps.
+- recommendedCategory: A string containing the category slug matching the most relevant marketplace category: "smartphones", "laptops", "wearables", "audio", "accessories", or "smart-home".`;
 
-    const prompt = `File Name: ${fileName || "harvest_report.txt"}
-Raw Harvest/Sales Data Content:
+    const prompt = `File Name: ${fileName || "inventory_sales_report.txt"}
+Raw Gadget/Sales Data Content:
 ${dataContent}`;
 
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`, {

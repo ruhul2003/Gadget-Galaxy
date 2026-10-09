@@ -32,8 +32,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-75px)] py-12 px-4 sm:px-6 bg-bg-sand font-sans">
-      <div className="max-w-[950px] mx-auto bg-white border border-border-light rounded-3xl shadow-sm p-6 sm:p-12">
+    <div className="min-h-[calc(100vh-75px)] py-10 px-2 sm:px-4 bg-bg-sand font-sans">
+      <div className="w-[95%] max-w-[1100px] mx-auto bg-card-white border border-border-light rounded-2xl shadow-sm p-6 sm:p-10">
         
         {            }
         <div className="text-center border-b border-border-light pb-8 mb-10">

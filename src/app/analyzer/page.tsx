@@ -101,7 +101,7 @@ export default function FarmAnalyzerPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           dataContent: rawText,
-          fileName: fileName || "harvest_log.txt"
+          fileName: fileName || "inventory_sales_log.txt"
         })
       });
 
@@ -181,8 +181,8 @@ ${result.actionItems.map(c => `- [ ] ${c}`).join("\n")}
   }
 
   return (
-    <div className="min-h-[calc(100vh-75px)] py-12 px-4 sm:px-6 bg-bg-sand font-sans">
-      <div className="max-w-[1200px] mx-auto">
+    <div className="min-h-[calc(100vh-75px)] py-10 px-2 sm:px-4 bg-bg-sand font-sans">
+      <div className="w-[95%] mx-auto">
         <div className="mb-8 flex flex-col gap-2">
           <span className="text-xs font-extrabold uppercase tracking-wider text-primary flex items-center gap-1.5">
             <Cpu className="w-4 h-4 text-primary" /> AI Tech Business Copilot

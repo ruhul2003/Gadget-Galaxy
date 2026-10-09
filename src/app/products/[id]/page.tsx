@@ -174,7 +174,7 @@ export default function ProductDetailPage() {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-75px)] flex items-center justify-center bg-bg-sand">
-        <h2 className="text-xl font-bold text-primary animate-pulse">Gathering harvest details...</h2>
+        <h2 className="text-xl font-bold text-primary animate-pulse">Loading product specifications...</h2>
       </div>
     );
   }
@@ -354,7 +354,7 @@ export default function ProductDetailPage() {
                 <textarea
                   id="comment"
                   className="w-full p-3 rounded-lg border border-border-light bg-white outline-none text-sm focus:border-primary"
-                  placeholder="Share your experience with this fresh village product..."
+                  placeholder="Share your experience with this tech product..."
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}

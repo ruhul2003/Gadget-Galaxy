@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import { Sparkles, Loader2, ShoppingBag, Plus, Trash2, ListChecks, DollarSign, ChefHat, ArrowRight } from "lucide-react";
+import { Sparkles, Loader2, ShoppingBag, Plus, Trash2, ListChecks, DollarSign, Cpu, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
 
 interface BasketItem {
@@ -37,10 +37,10 @@ export default function PersonalShopperPage() {
   }, [user, authLoading, router]);
 
   const shopperPresets = [
-    { label: "Traditional Fish Feast", desc: "Traditional Bengali fish curry ingredients" },
-    { label: "Organic Breakfast", desc: "Pure dairy, honey, and fresh fruits" },
-    { label: "Village Handicrafts Decor", desc: "Decorate the room with local crafts" },
-    { label: "Fresh Green Salad Kit", desc: "A mix of organic veggies and lemon" }
+    { label: "Remote Workstation Setup", desc: "Ultrabook, mechanical keyboard, and ergonomic gear" },
+    { label: "Mobile Content Creator Kit", desc: "Flagship camera phone, wireless mic, and fast charger" },
+    { label: "Smart Home Automation", desc: "Smart security hubs, connected sensors, and controllers" },
+    { label: "High-Fidelity Audio Gear", desc: "Noise cancelling headphones, DAC, and cables" }
   ];
 
   const handleRunShopper = async (e: React.FormEvent) => {
@@ -121,17 +121,17 @@ export default function PersonalShopperPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-75px)] py-12 px-4 sm:px-6 bg-bg-sand font-sans">
-      <div className="max-w-[1000px] mx-auto">
+    <div className="min-h-[calc(100vh-75px)] py-10 px-2 sm:px-4 bg-bg-sand font-sans">
+      <div className="w-[95%] mx-auto">
         
         {/* Header */}
         <div className="mb-8 flex flex-col gap-2 text-center sm:text-left">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-primary flex items-center gap-1.5 justify-center sm:justify-start">
-            <Sparkles className="w-4 h-4 text-accent animate-pulse" /> Agentic AI Shopper
+          <span className="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5 justify-center sm:justify-start">
+            <Sparkles className="w-4 h-4 text-secondary" /> AI Shopper
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary tracking-tight">AI Personal Shopper & Basket Builder</h2>
-          <p className="text-text-muted text-sm md:text-base">
-            Tell the AI Agent what you want to prepare or design. It searches our village listings, builds a custom basket, and lets you purchase it with a single click.
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-text-earth tracking-tight">AI Personal Shopper & Basket Builder</h2>
+          <p className="text-text-muted text-xs sm:text-sm">
+            Tell the AI what tech setup you need or your budget. It searches our curated catalog, builds a tailored basket, and lets you purchase it with a single click.
           </p>
         </div>
 
@@ -139,9 +139,9 @@ export default function PersonalShopperPage() {
           
           {/* Controls Column */}
           <div className="md:col-span-1 space-y-6">
-            <div className="bg-white border border-border-light rounded-2xl p-5 shadow-sm">
-              <h3 className="font-serif text-base font-bold text-primary mb-4 flex items-center gap-1.5">
-                <ChefHat className="w-4.5 h-4.5 text-primary" /> Setup Your Goal
+            <div className="bg-card-white border border-border-light rounded-xl p-5 shadow-sm">
+              <h3 className="font-serif text-base font-bold text-text-earth mb-4 flex items-center gap-1.5">
+                <Cpu className="w-4.5 h-4.5 text-secondary" /> Setup Your Goal
               </h3>
               
               <form onSubmit={handleRunShopper} className="space-y-4">

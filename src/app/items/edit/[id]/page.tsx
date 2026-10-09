@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { Leaf, ArrowLeft, Upload, Loader2, DollarSign, Package, MapPin } from "lucide-react";
+import { Cpu, ArrowLeft, Upload, Loader2, DollarSign, Package, MapPin } from "lucide-react";
 import toast from "react-hot-toast";
 
 interface CategoryType {
@@ -156,17 +156,17 @@ export default function EditItemPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-75px)] py-12 px-4 bg-bg-sand">
-      <div className="max-w-[750px] mx-auto bg-white border border-border-light rounded-2xl shadow-md p-8 sm:p-10">
+    <div className="min-h-[calc(100vh-75px)] py-10 px-2 sm:px-4 bg-bg-sand">
+      <div className="w-[95%] max-w-[850px] mx-auto bg-card-white border border-border-light rounded-xl shadow-sm p-6 sm:p-8">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border-light pb-5 mb-8">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-primary flex items-center gap-2">
-              <Leaf className="w-8 h-8 text-primary" />
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-text-earth flex items-center gap-2">
+              <Cpu className="w-6 h-6 text-secondary" />
               <span>Edit Listing</span>
             </h1>
-            <p className="text-text-muted text-sm mt-1">Make adjustments to your rural harvest marketplace listing</p>
+            <p className="text-text-muted text-xs sm:text-sm mt-1">Update your gadget listing and product details</p>
           </div>
           <button 
             type="button"
@@ -249,7 +249,7 @@ export default function EditItemPage() {
               required
               rows={5}
               className="w-full px-4 py-2.5 rounded-lg border border-border-light outline-none transition focus:border-primary focus:ring-4 focus:ring-primary-light text-sm"
-              placeholder="Describe how the harvest was grown..."
+              placeholder="Describe specifications, key features, condition, and warranty..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />

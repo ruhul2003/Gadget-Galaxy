@@ -514,7 +514,7 @@ export default function FarmerDashboard() {
           {activeTab === "listings" && (
             <div>
               <div className="flex justify-between items-center mb-6 border-b border-border-light pb-2">
-                <h3 className="font-serif text-2xl font-bold text-primary">My Village Products</h3>
+                <h3 className="font-serif text-2xl font-bold text-primary">My Tech Listings</h3>
                 <button
                   onClick={handleAddProductOpen}
                   className="px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
@@ -812,7 +812,7 @@ export default function FarmerDashboard() {
           <div className="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-[580px] max-h-[90vh] overflow-y-auto shadow-xl">
             <div className="flex justify-between items-center border-b border-border-light pb-3 mb-5">
               <h3 className="font-serif text-xl font-bold text-primary">
-                {modalMode === "add" ? "List New Village Product" : "Edit Listed Product"}
+                {modalMode === "add" ? "List New Tech Product" : "Edit Listed Product"}
               </h3>
               <button onClick={() => setShowModal(false)} className="text-text-muted bg-transparent border-0 cursor-pointer p-1.5 hover:bg-bg-sand rounded-lg transition-colors flex items-center justify-center">
                 <X className="w-5 h-5" />
@@ -828,7 +828,7 @@ export default function FarmerDashboard() {
                   type="text"
                   id="pname"
                   className="w-full p-2.5 rounded border border-border-light outline-none text-xs focus:border-primary"
-                  placeholder="e.g., Organic Red Rice"
+                  placeholder="e.g., Ultra Wireless ANC Headphones"
                   value={prodName}
                   onChange={(e) => setProdName(e.target.value)}
                   required
@@ -840,7 +840,7 @@ export default function FarmerDashboard() {
                 <textarea
                   id="pdesc"
                   className="w-full p-2.5 rounded border border-border-light outline-none text-xs focus:border-primary"
-                  placeholder="Details about harvesting, quality, formatting..."
+                  placeholder="Details about specs, features, condition, warranty..."
                   rows={4}
                   value={prodDesc}
                   onChange={(e) => setProdDesc(e.target.value)}
@@ -855,7 +855,7 @@ export default function FarmerDashboard() {
                     type="number"
                     id="pprice"
                     className="w-full p-2.5 rounded border border-border-light outline-none text-xs focus:border-primary"
-                    placeholder="e.g., 180"
+                    placeholder="e.g., 4500"
                     value={prodPrice}
                     onChange={(e) => setProdPrice(e.target.value)}
                     required
@@ -892,7 +892,7 @@ export default function FarmerDashboard() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-text-earth mb-1 uppercase" htmlFor="pdist">Harvest Location</label>
+                  <label className="block text-xs font-bold text-text-earth mb-1 uppercase" htmlFor="pdist">Seller Location (District)</label>
                   <select
                     id="pdist"
                     className="w-full p-2.5 rounded border border-border-light bg-white outline-none text-xs focus:border-primary"

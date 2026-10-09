@@ -100,22 +100,22 @@ export default function ManageItemsPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-75px)] py-12 px-4 sm:px-6 lg:px-8 bg-bg-sand">
-      <div className="max-w-[1100px] mx-auto bg-white border border-border-light rounded-2xl shadow-md p-6 sm:p-8">
+    <div className="min-h-[calc(100vh-75px)] py-10 px-2 sm:px-4 bg-bg-sand">
+      <div className="w-[95%] mx-auto bg-card-white border border-border-light rounded-xl shadow-sm p-6 sm:p-8">
         
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border-light pb-5 mb-8">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-primary flex items-center gap-2">
-              <Cpu className="w-8 h-8 text-primary" />
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-text-earth flex items-center gap-2">
+              <Cpu className="w-6 h-6 text-secondary" />
               <span>Manage Your Listings</span>
             </h1>
-            <p className="text-text-muted text-sm mt-1">Review, add, or delete your tech products on Gadget Galaxy</p>
+            <p className="text-text-muted text-xs sm:text-sm mt-1">Review, add, or delete your tech products on Gadget Galaxy</p>
           </div>
           <div className="flex gap-2">
             <Link
               href="/items/add"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary text-white hover:bg-primary-hover font-bold rounded-lg text-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-white hover:bg-primary-hover font-semibold rounded-lg text-xs transition"
             >
               <Plus className="w-4 h-4" /> Add Product
             </Link>
@@ -124,15 +124,15 @@ export default function ManageItemsPage() {
 
         {/* Empty State */}
         {products.length === 0 ? (
-          <div className="text-center py-16 px-4 bg-primary-light rounded-2xl border border-primary/10">
-            <Cpu className="w-14 h-14 text-secondary mx-auto mb-4 opacity-75" />
-            <h3 className="font-serif text-xl font-bold text-text-earth mb-2">No Active Gadget Listings</h3>
-            <p className="text-text-muted text-sm max-w-sm mx-auto mb-6">
+          <div className="text-center py-16 px-4 bg-primary-light rounded-xl border border-primary/10">
+            <Cpu className="w-12 h-12 text-secondary mx-auto mb-4 opacity-75" />
+            <h3 className="font-serif text-lg font-bold text-text-earth mb-2">No Active Gadget Listings</h3>
+            <p className="text-text-muted text-xs sm:text-sm max-w-sm mx-auto mb-6">
               You haven't listed any gadgets or tech accessories yet. Start earning by publishing your first product!
             </p>
             <Link
               href="/items/add"
-              className="inline-flex items-center gap-1.5 px-6 py-3 bg-primary text-white hover:bg-primary-hover font-bold rounded-xl text-sm transition shadow-md"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary text-white hover:bg-primary-hover font-semibold rounded-lg text-xs transition shadow-sm"
             >
               <Plus className="w-4 h-4" /> Add Your First Product
             </Link>
@@ -140,10 +140,10 @@ export default function ManageItemsPage() {
         ) : (
           /* Responsive Table Wrapper */
           <div className="overflow-x-auto rounded-xl border border-border-light shadow-sm">
-            <table className="w-full text-left border-collapse bg-white font-sans text-sm min-w-[700px]">
+            <table className="w-full text-left border-collapse bg-card-white font-sans text-sm min-w-[700px]">
               <thead>
                 <tr className="bg-primary-light text-primary font-bold text-xs uppercase tracking-wider border-b border-border-light">
-                  <th className="py-4.5 px-5">Harvest</th>
+                  <th className="py-4 px-5">Product</th>
                   <th className="py-4.5 px-5">Category</th>
                   <th className="py-4.5 px-5">Price (BDT)</th>
                   <th className="py-4.5 px-5">Stock</th>

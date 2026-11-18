@@ -24,3 +24,4 @@ Merchants can add, edit, and manage gadget inventory through dedicated item page
 Role-based dashboards provide tailored views for buyers, sellers, and administrators.
 Customer reviews and ratings are managed through dedicated review API endpoints.
 Real-time notifications keep users updated on account and order activity.
+A floating Back to Top button displays circular scroll progress across pages.

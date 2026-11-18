@@ -8,3 +8,4 @@ Shoppers can filter products by tech category and browse a responsive grid.
 Each product card supports a Quick View modal for fast specification inspection.
 Users can save favorite devices using the global Wishlist context and page.
 The Gadget Comparison drawer lets shoppers compare device specs side by side.
+Flash Deals banners display live countdown timers for limited-time offers.

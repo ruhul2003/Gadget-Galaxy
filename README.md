@@ -28,3 +28,4 @@ A floating Back to Top button displays circular scroll progress across pages.
 Theme preferences are managed globally through the ThemeContext provider.
 Responsive navigation and footer components organize links across all store pages.
 Database seeding is available through a dedicated seed API route for development.
+Run npm run dev to start the local Next.js development server.

@@ -25,3 +25,4 @@ Role-based dashboards provide tailored views for buyers, sellers, and administra
 Customer reviews and ratings are managed through dedicated review API endpoints.
 Real-time notifications keep users updated on account and order activity.
 A floating Back to Top button displays circular scroll progress across pages.
+Theme preferences are managed globally through the ThemeContext provider.

@@ -20,3 +20,4 @@ An AI product generator API helps merchants draft item descriptions quickly.
 The Trade-In estimator calculates instant store credit for eligible used devices.
 Customers can verify coverage using the Serial Number and IMEI Warranty tool.
 An interactive Tech FAQ accordion answers common shipping and warranty questions.
+Merchants can add, edit, and manage gadget inventory through dedicated item pages.

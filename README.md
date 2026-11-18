@@ -14,3 +14,4 @@ Customers can complete purchases through a structured multi-step checkout page.
 An interactive Order Tracking page visualizes delivery status on a timeline.
 The AI-powered Gadget Finder quiz recommends devices tailored to user needs.
 A built-in AI Chat Assistant helps visitors answer product and store questions.
+The Personal Shopper route offers guided product suggestions based on preferences.

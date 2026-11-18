@@ -4,3 +4,4 @@ Product and user data are stored in MongoDB using Mongoose schemas.
 User authentication and sessions are handled securely with Better Auth.
 Payments and checkout flows are powered by Stripe integration.
 The homepage highlights featured gadgets with a modern showcase layout.
+Shoppers can filter products by tech category and browse a responsive grid.

@@ -26,3 +26,4 @@ Customer reviews and ratings are managed through dedicated review API endpoints.
 Real-time notifications keep users updated on account and order activity.
 A floating Back to Top button displays circular scroll progress across pages.
 Theme preferences are managed globally through the ThemeContext provider.
+Responsive navigation and footer components organize links across all store pages.

@@ -18,3 +18,4 @@ The Personal Shopper route offers guided product suggestions based on preference
 Store admins can use the Data Analyzer to inspect catalog and sales insights.
 An AI product generator API helps merchants draft item descriptions quickly.
 The Trade-In estimator calculates instant store credit for eligible used devices.
+Customers can verify coverage using the Serial Number and IMEI Warranty tool.

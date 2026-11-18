@@ -22,3 +22,4 @@ Customers can verify coverage using the Serial Number and IMEI Warranty tool.
 An interactive Tech FAQ accordion answers common shipping and warranty questions.
 Merchants can add, edit, and manage gadget inventory through dedicated item pages.
 Role-based dashboards provide tailored views for buyers, sellers, and administrators.
+Customer reviews and ratings are managed through dedicated review API endpoints.

@@ -10,3 +10,4 @@ Users can save favorite devices using the global Wishlist context and page.
 The Gadget Comparison drawer lets shoppers compare device specs side by side.
 Flash Deals banners display live countdown timers for limited-time offers.
 The shopping cart tracks order progress and shows the free shipping threshold.
+Customers can complete purchases through a structured multi-step checkout page.

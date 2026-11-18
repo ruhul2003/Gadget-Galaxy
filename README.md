@@ -17,3 +17,4 @@ A built-in AI Chat Assistant helps visitors answer product and store questions.
 The Personal Shopper route offers guided product suggestions based on preferences.
 Store admins can use the Data Analyzer to inspect catalog and sales insights.
 An AI product generator API helps merchants draft item descriptions quickly.
+The Trade-In estimator calculates instant store credit for eligible used devices.

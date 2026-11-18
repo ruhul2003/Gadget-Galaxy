@@ -2,3 +2,4 @@ Gadget Galaxy is a modern Next.js and TypeScript e-commerce platform for tech ga
 The storefront is built with React 19, Tailwind CSS v4, and Framer Motion animations.
 Product and user data are stored in MongoDB using Mongoose schemas.
 User authentication and sessions are handled securely with Better Auth.
+Payments and checkout flows are powered by Stripe integration.

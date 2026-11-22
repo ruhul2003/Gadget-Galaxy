@@ -32,3 +32,4 @@ Run npm run dev to start the local Next.js development server.
 Run npm run build to compile the application for production deployment.
 
 Search and brand filtering allow customers to locate electronics with instant responsive queries.
+The device comparison drawer enables side-by-side technical evaluation of mobile and computing specs.

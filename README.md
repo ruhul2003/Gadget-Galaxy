@@ -39,3 +39,4 @@ The AI personal shopper utilizes contextual preference matching to recommend opt
 Secure payment processing is powered by Stripe with encrypted card authorization and order receipts.
 Verified customer reviews and rating breakdowns give authentic feedback on gadget longevity.
 Full dark mode support with Tailwind CSS delivers comfortable viewing across OLED screens.
+Built with Next.js App Router and TypeScript for scalable e-commerce performance and zero-downtime deployment.

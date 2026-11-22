@@ -38,3 +38,4 @@ An IMEI and serial verification tool validates genuine hardware coverage and act
 The AI personal shopper utilizes contextual preference matching to recommend optimal gear.
 Secure payment processing is powered by Stripe with encrypted card authorization and order receipts.
 Verified customer reviews and rating breakdowns give authentic feedback on gadget longevity.
+Full dark mode support with Tailwind CSS delivers comfortable viewing across OLED screens.

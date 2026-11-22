@@ -35,3 +35,4 @@ Search and brand filtering allow customers to locate electronics with instant re
 The device comparison drawer enables side-by-side technical evaluation of mobile and computing specs.
 The instant trade-in estimator provides real-time quotes based on device wear and market depreciation.
 An IMEI and serial verification tool validates genuine hardware coverage and active service plans.
+The AI personal shopper utilizes contextual preference matching to recommend optimal gear.

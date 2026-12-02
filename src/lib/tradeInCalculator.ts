@@ -8,7 +8,9 @@ const CONDITION_MULTIPLIERS: Record<DeviceCondition, number> = {
 };
 
 export function estimateTradeInValue(originalMSRP: number, condition: DeviceCondition, ageInMonths = 12): number {
-  const depreciationFactor = Math.max(0.3, 1 - ageInMonths * 0.02);
+  if (originalMSRP <= 0) return 0;
+  const safeAge = Math.max(0, ageInMonths);
+  const depreciationFactor = Math.max(0.3, 1 - safeAge * 0.02);
   const baseValue = originalMSRP * depreciationFactor;
   const conditionFactor = CONDITION_MULTIPLIERS[condition] || 0.5;
   return Math.round(baseValue * conditionFactor);

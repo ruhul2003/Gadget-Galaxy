@@ -8,7 +8,9 @@
 }
 
 export function calculateDiscountPrice(originalPrice: number, discountPercentage: number): number {
+  if (originalPrice <= 0) return 0;
   if (discountPercentage <= 0) return originalPrice;
-  const discounted = originalPrice * (1 - discountPercentage / 100);
+  const cappedDiscount = Math.min(100, discountPercentage);
+  const discounted = originalPrice * (1 - cappedDiscount / 100);
   return Math.round(discounted * 100) / 100;
 }

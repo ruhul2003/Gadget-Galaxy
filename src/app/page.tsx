@@ -102,9 +102,9 @@ export default function HomePage() {
       description: "100% genuine products with manufacturer warranty.",
     },
     {
-      icon: Bot,
-      title: "AI Shopping Copilot",
-      description: "Smart algorithmic matching tailored to your budget.",
+      icon: CheckCircle2,
+      title: "Device Comparison",
+      description: "Side-by-side technical evaluation for smart purchases.",
     },
     {
       icon: CheckCircle2,
@@ -159,7 +159,7 @@ export default function HomePage() {
 
             {/* Description */}
             <p className="text-slate-400 text-base sm:text-lg mb-8 max-w-xl font-normal leading-relaxed">
-              Explore authentic smartphones, high-performance ultrabooks, audio gear, and smart home ecosystems with AI-assisted discovery and instant checkout.
+              Explore authentic smartphones, high-performance ultrabooks, audio gear, and smart home ecosystems with verified specs and instant checkout.
             </p>
 
             {/* Clean Minimal Search Bar */}
@@ -195,11 +195,10 @@ export default function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
-                href="/shopper"
+                href="/compare"
                 className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 rounded-lg text-xs font-medium transition-colors"
               >
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                AI Assistant
+                Compare Specs
               </Link>
               <Link
                 href="/signup"
@@ -555,7 +554,7 @@ export default function HomePage() {
                 ))}
               </div>
               <p className="text-xs sm:text-sm text-text-muted leading-relaxed mb-6">
-                "Finding verified authentic electronics with reliable warranty in Dhaka used to be a challenge. Gadget Galaxy made it completely seamless. The AI Shopper helped me choose the exact ultrabook I needed for software engineering."
+                "Finding verified authentic electronics with reliable warranty in Dhaka used to be a challenge. Gadget Galaxy made it completely seamless. The detailed device comparison helped me choose the exact ultrabook I needed for software engineering."
               </p>
             </div>
             <div className="flex items-center gap-3 border-t border-border-light pt-3">

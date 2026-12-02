@@ -1,6 +1,6 @@
-﻿export function buildGadgetSeo(productName: string, description: string, image?: string) {
+export function buildGadgetSeo(productName: string, description: string, image?: string) {
   return {
-    title: ${productName} | Gadget Galaxy,
+    title: `${productName} | Gadget Galaxy`,
     description: description.slice(0, 160),
     openGraph: {
       title: productName,

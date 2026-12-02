@@ -17,8 +17,8 @@ export default function PageAnimatePresence({ children }: { children: React.Reac
     return <>{children}</>;
   }
 
-  // Only animate the 4 requested pages
-  const animatedPaths = ["/contact", "/analyzer", "/items/add", "/items/manage"];
+  // Only animate the requested pages
+  const animatedPaths = ["/contact", "/items/add", "/items/manage"];
   const shouldAnimate = animatedPaths.includes(pathname);
 
   if (!shouldAnimate) {
@@ -33,14 +33,6 @@ export default function PageAnimatePresence({ children }: { children: React.Reac
           initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
           exit: { opacity: 0, y: -20 },
-          transition: { duration: 0.28, ease: "easeOut" }
-        } as const;
-      case "/analyzer":
-        // Analyzer: Elegant blur & focus
-        return {
-          initial: { opacity: 0, filter: "blur(5px)" },
-          animate: { opacity: 1, filter: "blur(0px)" },
-          exit: { opacity: 0, filter: "blur(5px)" },
           transition: { duration: 0.28, ease: "easeOut" }
         } as const;
       case "/items/add":

@@ -1,6 +1,7 @@
 ﻿export function calculateMonthlyInstallment(totalAmount: number, months: number = 12, apr: number = 0): number {
+  if (totalAmount <= 0) return 0;
   if (months <= 0) return totalAmount;
-  if (apr === 0) {
+  if (apr <= 0) {
     return Math.round((totalAmount / months) * 100) / 100;
   }
   const monthlyRate = apr / 100 / 12;

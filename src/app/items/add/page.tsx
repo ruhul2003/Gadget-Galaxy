@@ -30,56 +30,7 @@ export default function AddItemPage() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
 
-  // AI Content Generator states
-  const [generatingAI, setGeneratingAI] = useState(false);
-  const [aiNotes, setAiNotes] = useState("");
-  const [aiTemplate, setAiTemplate] = useState("organic");
-  const [aiLength, setAiLength] = useState("medium");
-  const [suggestedPriceRange, setSuggestedPriceRange] = useState("");
-
   const districts = ["Jessore", "Rajshahi", "Sundarbans", "Khulna", "Mymensingh", "Kushtia", "Dhaka"];
-
-  const handleGenerateAI = async () => {
-    if (!name) {
-      toast.error("Please enter a product name first to let AI generate description.");
-      return;
-    }
-    setGeneratingAI(true);
-    try {
-      const selectedCat = categories.find(c => c._id === category);
-      const res = await fetch("/api/ai/generate-product", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          categoryName: selectedCat ? selectedCat.name : "",
-          district,
-          notes: aiNotes,
-          template: aiTemplate,
-          length: aiLength
-        })
-      });
-
-      if (!res.ok) throw new Error("Failed to generate content.");
-
-      const data = await res.json();
-      if (data.description) setDescription(data.description);
-      if (data.shortDescription) setShortDesc(data.shortDescription);
-      if (data.suggestedPriceRange) setSuggestedPriceRange(data.suggestedPriceRange);
-      if (data.tags && Array.isArray(data.tags)) {
-        const tagsString = "\n\nTags: " + data.tags.map((t: string) => `#${t}`).join(" ");
-        setDescription(data.description + tagsString);
-      }
-      toast.success("AI description generated successfully!");
-    } catch (e) {
-      console.error(e);
-      toast.error("AI Generation failed. Using fallback copy.");
-      setDescription(`This premium ${name} is engineered for exceptional performance, durability, and reliability. Comes with official manufacturer warranty and support.`);
-      setShortDesc(`Premium, high-performance ${name} with official warranty.`);
-    } finally {
-      setGeneratingAI(false);
-    }
-  };
 
   useEffect(() => {
     if (!loading && !user) {
@@ -203,7 +154,7 @@ export default function AddItemPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
+        <div className="w-full">
           {/* Main Form Fields */}
           <form onSubmit={handleSubmit} className="space-y-6 font-sans">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -370,78 +321,6 @@ export default function AddItemPage() {
               </button>
             </div>
           </form>
-
-          {/* AI Content Assistant Panel */}
-          <aside className="bg-bg-sand/20 border border-border-light rounded-xl p-5 h-fit self-start space-y-4">
-            <h3 className="text-sm font-serif font-bold text-primary border-b border-border-light pb-2 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-secondary animate-pulse" /> AI Copywriter Assistant
-            </h3>
-            <p className="text-[11px] text-text-muted leading-relaxed">
-              Fill in the Product Title, then customize parameters to generate high-quality copywriting hooks and description templates.
-            </p>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-text-earth uppercase">Prompt Template</label>
-              <select
-                className="w-full px-3 py-1.5 border border-border-light rounded-lg text-xs bg-white focus:border-primary outline-none cursor-pointer"
-                value={aiTemplate}
-                onChange={(e) => setAiTemplate(e.target.value)}
-              >
-                <option value="organic">Organic & Healthy Focus</option>
-                <option value="heritage">Traditional Heritage Focus</option>
-                <option value="marketing">Premium Marketing Hook</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-text-earth uppercase">Output Length</label>
-              <select
-                className="w-full px-3 py-1.5 border border-border-light rounded-lg text-xs bg-white focus:border-primary outline-none cursor-pointer"
-                value={aiLength}
-                onChange={(e) => setAiLength(e.target.value)}
-              >
-                <option value="short">Short (30-50 words)</option>
-                <option value="medium">Medium (80-120 words)</option>
-                <option value="long">Long (180-250 words)</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-text-earth uppercase">Custom Bullets / Notes</label>
-              <textarea
-                rows={3}
-                className="w-full p-2 border border-border-light rounded-lg text-xs focus:border-primary bg-white outline-none"
-                placeholder="e.g. freshly pressed, hand-carved, no sugar added..."
-                value={aiNotes}
-                onChange={(e) => setAiNotes(e.target.value)}
-              />
-            </div>
-
-            <button
-              type="button"
-              className="w-full py-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-              onClick={handleGenerateAI}
-              disabled={generatingAI}
-            >
-              {generatingAI ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> Generating...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-3.5 h-3.5 text-accent" />
-                  {description ? "Regenerate Copy" : "Generate Copy"}
-                </>
-              )}
-            </button>
-
-            {suggestedPriceRange && (
-              <div className="bg-primary-light border border-primary/10 rounded-lg p-3 text-[10px] text-primary mt-2">
-                <span className="font-bold uppercase tracking-wider block text-[8px] mb-1">AI Market Pricing Advice</span>
-                {suggestedPriceRange}
-              </div>
-            )}
-          </aside>
         </div>
       </div>
     </div>

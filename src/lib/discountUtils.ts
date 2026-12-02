@@ -11,6 +11,7 @@ const ACTIVE_PROMOS: PromoCoupon[] = [
 ];
 
 export function applyPromoCode(code: string, subtotal: number): { valid: boolean; discountAmount: number } {
+  if (subtotal <= 0 || !code.trim()) return { valid: false, discountAmount: 0 };
   const promo = ACTIVE_PROMOS.find((p) => p.code.toUpperCase() === code.trim().toUpperCase());
   if (!promo) return { valid: false, discountAmount: 0 };
   let discount = subtotal * (promo.discountPercent / 100);

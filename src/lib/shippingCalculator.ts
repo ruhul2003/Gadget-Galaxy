@@ -1,4 +1,5 @@
 ﻿export function calculateShippingFee(orderTotal: number, threshold = 99, standardRate = 9.99): number {
+  if (orderTotal <= 0) return 0;
   return orderTotal >= threshold ? 0 : standardRate;
 }
 

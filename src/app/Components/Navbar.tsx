@@ -107,12 +107,6 @@ export default function Navbar() {
     }
   };
 
-  const aiTools = [
-    { name: "Gadget Finder Quiz", href: "/gadget-finder" },
-    ...(user ? [{ name: "AI Analyzer", href: "/analyzer" }] : []),
-    ...(user && user.role === "customer" ? [{ name: "AI Shopper", href: "/shopper" }] : []),
-  ];
-
   const infoLinks = [
     { name: "About Gadget Galaxy", href: "/about" },
     { name: "Track Order", href: "/track-order" },
@@ -124,14 +118,6 @@ export default function Navbar() {
   const navLinks: NavLink[] = [
     { name: "Home", href: "/" },
     { name: "Shop", href: "/shop" },
-    ...(aiTools.length > 0
-      ? [
-          {
-            name: "AI Copilot",
-            subLinks: aiTools,
-          },
-        ]
-      : []),
     {
       name: "Explore",
       subLinks: infoLinks,

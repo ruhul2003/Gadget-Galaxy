@@ -8,13 +8,12 @@ import Navbar from "@/app/Components/Navbar";
 import Footer from "@/app/Components/Footer";
 import { Toaster } from "react-hot-toast";
 import PageAnimatePresence from "@/app/Components/PageAnimatePresence";
-import AIChatAssistant from "@/app/Components/AIChatAssistant";
 import BackToTop from "@/app/Components/BackToTop";
 import CompareDrawer from "@/app/Components/CompareDrawer";
 
 export const metadata: Metadata = {
   title: "Gadget-Galaxy - Ultimate Gadget & Tech Store",
-  description: "Explore and buy premium gadgets, smartphones, laptops, smart home devices, and tech accessories with ultimate AI-powered deals.",
+  description: "Explore and buy premium gadgets, smartphones, laptops, smart home devices, and tech accessories with verified warranties and instant checkout.",
 };
 
 export default function RootLayout({
@@ -37,7 +36,6 @@ export default function RootLayout({
                     </PageAnimatePresence>
                   </div>
                   <Footer />
-                  <AIChatAssistant />
                   <BackToTop />
                   <CompareDrawer />
                 </div>
